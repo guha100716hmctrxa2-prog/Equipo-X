@@ -20,7 +20,8 @@ from Equipo_X import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('Informacion/', views.Informacion, name='informacion'),
+    path('Panel_Principal_U/', views.Panel_Principal_U, name='Panel_Principal_U'),
+    path('Panel_Principal_P/', views.Panel_Principal_P, name='Panel_Principal_P'),
     path('Inicio_Sesion/', views.Iniciar_Sesion, name='login'),
     path('', views.Inicio, name='inicio'),
     path('Perfil/', views.Perfil, name='perfil'),

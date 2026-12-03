@@ -1,12 +1,94 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from .models import Alumno, PersonalAdministrativo, Profesores
 
 # Create your views here.
 
-def Informacion(request):
-    return render(request, 'Informacion.html')
+def Panel_Principal_U(request):
+    return render(request, 'Panel_Principal_U.html')
+
+def Panel_Principal_P(request):
+    return render(request, 'Panel_Principal_P.html')
 
 def Iniciar_Sesion(request):
+    if request.method == 'POST':
+        dato_usuario = request.POST.get('usuario', '').strip()
+        password = request.POST.get('password', '')
+
+        if not dato_usuario or not password:
+            messages.error(request, 'Por favor completa ambos campos.')
+            return render(request, 'Iniciar_Sesion.html')
+
+        # 1. Buscar en ALUMNOS
+        alumno = Alumno.objects.filter(correo=dato_usuario).first() or \
+                 Alumno.objects.filter(username=dato_usuario).first()
+        
+        if alumno and alumno.contrasenia == password:
+            request.session['usuario_id'] = alumno.pk  # <-- Cambiado a .pk
+            request.session['rol'] = 'alumno'
+            return redirect('Panel_Principal_U')
+
+        # 2. Buscar en PROFESORES
+        profesor = Profesores.objects.filter(correo=dato_usuario).first() or \
+                   Profesores.objects.filter(username=dato_usuario).first()
+        
+        if profesor and profesor.contrasenia == password:
+            request.session['usuario_id'] = profesor.pk  # <-- Cambiado a .pk
+            request.session['rol'] = 'profesor'
+            return redirect('Panel_Principal_P')
+
+        # 3. Buscar en PERSONAL ADMINISTRATIVO
+        admin = PersonalAdministrativo.objects.filter(correo=dato_usuario).first() or \
+                PersonalAdministrativo.objects.filter(username=dato_usuario).first()
+        
+        if admin and admin.contrasenia == password:
+            request.session['usuario_id'] = admin.pk  # <-- Cambiado a .pk
+            request.session['rol'] = 'administrativo'
+            return redirect('Panel_Principal_P')
+
+        messages.error(request, 'Correo/usuario o contraseña incorrectos.')
+
     return render(request, 'Iniciar_Sesion.html')
+def login_view(request):
+    if request.method == 'POST':
+        identificador = request.POST.get('usuario', '').strip()
+        password = request.POST.get('password', '')
+
+        if not identificador or not password:
+            messages.error(request, 'Por favor completa ambos campos.')
+            return render(request, 'login.html')
+
+        # 1. Validar si es ALUMNO (busca por correo o no_control)
+        alumno = Alumno.objects.filter(correo=identificador).first() or \
+                 Alumno.objects.filter(no_control=identificador).first()
+        
+        if alumno and alumno.contrasenia == password:
+            request.session['usuario_id'] = alumno.id
+            request.session['rol'] = 'alumno'
+            return redirect('panel_alumno') # Redirige al HTML del alumno
+
+        # 2. Validar si es PROFESOR (busca por correo o numero_empleado)
+        profesor = Profesores.objects.filter(correo=identificador).first() or \
+                   Profesores.objects.filter(numero_empleado=identificador).first()
+        
+        if profesor and profesor.contrasenia == password:
+            request.session['usuario_id'] = profesor.id
+            request.session['rol'] = 'profesor'
+            return redirect('panel_profesor') # Redirige al HTML del profesor
+
+        # 3. Validar si es PERSONAL ADMINISTRATIVO (busca por correo o numero_empleado)
+        admin = PersonalAdministrativo.objects.filter(correo=identificador).first() or \
+                PersonalAdministrativo.objects.filter(numero_empleado=identificador).first()
+        
+        if admin and admin.contrasenia == password:
+            request.session['usuario_id'] = admin.id
+            request.session['rol'] = 'administrativo'
+            return redirect('panel_admin') # Redirige al HTML administrativo
+
+        # Si no encontró coincidencia en ninguna tabla
+        messages.error(request, 'Correo/usuario o contraseña incorrectos.')
+
+    return render(request, 'login.html')
 
 def Inicio(request):
     return render(request, 'Inicio.html')
@@ -14,14 +96,10 @@ def Inicio(request):
 def Perfil(request):
     return render(request, 'Perfil.html')
 
-from django.shortcuts import render, redirect
-from django.contrib import messages
-from .models import Alumno, PersonalAdministrativo, Profesores
-
-
 def Registro(request):
     if request.method == 'POST':
         rol = request.POST.get('rol', '').strip()
+        username = request.POST.get('username', '').strip()       
         nombre = request.POST.get('nombre', '').strip()
         apellidos = request.POST.get('apellidos', '').strip()
         sexo = request.POST.get('sexo', '').strip()
