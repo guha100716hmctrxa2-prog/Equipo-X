@@ -1,0 +1,312 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Hub - Reportes</title>
+    <style>
+        
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #211e4d;
+            color: white;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            background: #191638;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e58aff;
+        }
+        nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(90deg, #824cff, #e27bff);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        nav a:hover {
+            opacity: 0.8;
+        }
+        .usuario {
+            background: #762d88;
+            padding: 12px;
+            font-size: 20px;
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+            margin: 35px;
+            font-family: Georgia, serif;
+            font-weight: normal;
+        }
+        .reportes {
+            display: grid;
+            grid-template-columns: repeat(4, 120px);
+            justify-content: center;
+            gap: 30px;
+            margin: 30px auto;
+            padding: 10px;
+        }
+        .tarjeta {
+            background: #4b4870;
+            border: 1px solid #aaa;
+            border-radius: 12px;
+            padding: 12px;
+            min-height: 150px;
+            text-align: center;
+            box-shadow: 4px 4px 0 #514b75;
+            transition: transform 0.2s;
+        }
+
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+        }
+
+
+        .imagen {
+            background: #393477;
+            width: 55px;
+            height: 45px;
+            margin: auto;
+            font-size: 28px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 6px;
+        }
+
+
+        .tarjeta h3 {
+            color: #e58aff;
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+
+        .linea {
+            height: 4px;
+            width: 80%;
+            background: #ded5ff;
+            margin: 7px auto;
+            border-radius: 5px;
+        }
+        .agregar {
+            border: 1px solid #aaa;
+            border-radius: 12px;
+            min-height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            cursor: pointer;
+            color: white;
+            background: #4b4870;
+            box-shadow: 4px 4px 0 #514b75;
+            transition: 0.2s;
+        }
+
+
+        .agregar:hover {
+            background: #493477;
+            transform: translateY(-5px);
+        }
+
+
+        .agregar.deshabilitado {
+            background: #33304e;
+            color: #999;
+            cursor: not-allowed;
+            opacity: 0.6;
+            transform: none;
+        }
+        .mensaje {
+            display: none;
+            width: fit-content;
+            max-width: 90%;
+            margin: 20px auto;
+            padding: 15px 25px;
+            background: #762d88;
+            border: 1px solid #e58aff;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+
+        @media (max-width: 600px) {
+
+
+            header {
+                justify-content: center;
+            }
+
+
+            nav {
+                justify-content: center;
+            }
+
+
+            .reportes {
+                grid-template-columns: repeat(2, 120px);
+                gap: 20px;
+            }
+
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+
+
+    </style>
+
+
+</head>
+
+
+<body>
+    <header>
+
+
+        <div class="logo">
+            ✖ School Hub
+        </div>
+
+
+        <nav>
+            <a href="#">Inicio</a>
+            <a href="#">Usuario</a>
+            <a href="#">Panel del usuario</a>
+        </nav>
+
+
+        <div class="usuario">
+            👤
+        </div>
+
+
+    </header>
+
+
+    <h1>REPORTES</h1>
+
+
+    <div class="mensaje" id="mensaje">
+        ⚠️ Límite de reportes alcanzado. Solo puedes tener 20 reportes.
+    </div>
+    <section class="reportes" id="contenedorReportes">
+        <div
+            class="agregar"
+            id="botonAgregar"
+            onclick="agregarReporte()">
+            +
+        </div>
+
+
+    </section>
+    <footer>
+        © 2026 School Hub - Todos los derechos reservados
+    </footer>
+    <script>
+        let numeroReporte = 0;
+        const limiteReportes = 20;
+        function agregarReporte() {
+            const contenedor =
+                document.getElementById("contenedorReportes");
+            const boton =
+                document.getElementById("botonAgregar");
+
+
+            const mensaje =
+                document.getElementById("mensaje");
+
+
+            if (numeroReporte >= limiteReportes) {
+
+
+                mensaje.style.display = "block";
+
+
+                mensaje.textContent =
+                    "⚠️ Límite de reportes alcanzado. Solo puedes tener 20 reportes.";
+
+
+                boton.classList.add("deshabilitado");
+
+
+                boton.style.pointerEvents = "none";
+
+
+                return;
+            }
+            numeroReporte++;
+
+
+            const nuevaTarjeta = document.createElement("div");
+
+
+            nuevaTarjeta.classList.add("tarjeta");
+
+
+            nuevaTarjeta.innerHTML = `
+                <div class="imagen">📄</div>
+
+
+                <h3>Reporte ${numeroReporte}</h3>
+
+
+                <div class="linea"></div>
+                <div class="linea"></div>
+                <div class="linea"></div>
+            `;
+
+
+            contenedor.insertBefore(nuevaTarjeta, boton);
+
+
+            if (numeroReporte === limiteReportes) {
+
+
+                mensaje.style.display = "block";
+
+
+                mensaje.textContent =
+                    "⚠️ ¡Límite de reportes alcanzado! Solo puedes tener 20 reportes.";
+
+
+                boton.classList.add("deshabilitado");
+
+
+                boton.style.pointerEvents = "none";
+            }
+        }
+    </script>
+</body>
+</html>

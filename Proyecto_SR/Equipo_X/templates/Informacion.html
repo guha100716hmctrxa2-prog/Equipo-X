@@ -1,0 +1,282 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - School Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #1e1b4b;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            padding: 20px;
+        }
+
+
+        
+        .panel-lateral {
+            background-color: #2a2b5e;
+            border-radius: 30px;
+            padding: 30px 20px;
+            min-height: 85vh;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+
+        .panel-lateral .nav-link {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+
+        .panel-lateral .nav-link:hover, .panel-lateral .nav-link.active {
+            background-color: #5a5db8;
+        }
+
+
+        .panel-lateral .nav-link i {
+            background-color: #4a4b8f;
+            padding: 8px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+        }
+
+
+        .usuario-bottom {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+
+    
+        .banner-debienvenida {
+            background: linear-gradient(135deg, #3b3b98 0%, #b06ab3 100%);
+            border-radius: 25px;
+            padding: 40px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+
+        .banner-debienvenida h2 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+        }
+
+
+        .laptop-icon {
+            position: absolute;
+            right: 50px;
+            bottom: -10px;
+            font-size: 9rem;
+            color: #1e1b4b;
+            opacity: 0.8;
+        }
+        .tarjeta-panel {
+            background-color: #333467;
+            border-radius: 25px;
+            padding: 25px;
+            color: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+
+        .tarjeta-panel .icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+
+        .tarjeta-panel h4 {
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+
+        .tarjeta-panel .number {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+
+        .tarjeta-panel p {
+            color: #b0b0d0;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+
+    
+        .btn-custom {
+            border-radius: 20px;
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            border: none;
+            margin-top: auto;
+        }
+
+
+        .btn:hover {
+            color: white;
+            opacity: 0.9;
+        }
+
+
+        .btn-purple { background-color: #6c63ff; }
+        .btn-green { background-color: #00d26a; }
+        .btn-cyan { background-color: #73c6d9; color: #1e1b4b;}
+        .btn-orange { background-color: #ff9900; }
+    </style>
+</head>
+<body>
+
+
+    <div class="container-fluid">
+        <div class="row">
+
+
+            <div class="col-md-3 mb-4">
+                <div class="sidebar-panel">
+                 
+                    <div class="d-flex align-items-center mb-5 px-2">
+                        <i class="bi bi-x-diamond-fill me-2" style="font-size: 2rem; color: #ff007f;"></i>
+                        <h4 class="mb-0">SCHOOL<br>Hub</h4>
+                    </div>
+
+
+                    
+                    <nav class="nav flex-column">
+                        
+                        <a class="nav-link active" href="Informacion.html">
+                            <i class="bi bi-house-door"></i> Inicio
+                        </a>
+                        <a class="nav-link" href="Historial.html">
+                            <i class="bi bi-person"></i> Historial
+                        </a>
+                        <a class="nav-link" href="Perfil.html">
+                            <i class="bi bi-file-earmark-text"></i> Perfil
+                        </a>
+                    </nav>
+                  
+                    <div class="usuario-bottom">
+                        {{ user.username|capfirst|default:"Usuario" }}
+                </div>
+            </div>
+
+
+    
+            <div class="col-md-9">
+                
+                <div class="d-flex justify-content-end align-items-center mb-4">
+                    <i class="bi bi-person-circle text-white me-2" style="font-size: 1.8rem;"></i>
+                    <a href="#" class="btn text-white" style="background-color: #5a5db8; border-radius: 20px; padding: 5px 30px;">
+                        {{ user.username|capfirst|default:"Usuario" }}
+                    </a>
+                </div>
+
+
+                <div class="welcome-banner mb-4">
+                    <h2>¡Bienvenido, {{ user.username|capfirst|default:"Usuario" }}!</h2>
+                    <p class="mb-0">Aquí puedes gestionar tus reportes y acceder a<br>las diferentes opciones del sistema.</p>
+                    <i class="bi bi-laptop laptop-icon"></i>
+                </div>
+
+
+              
+                <div class="row g-4 mb-4">
+                   
+                    <div class="col-md-6">
+                        <div class="dashboard-card">
+                            <i class="bi bi-file-earmark-text text-purple icon" style="color: #d983ff;"></i>
+                            <h4>Mis reportes</h4>
+                            <div class="number">{{ mis_reportes|default:"0" }}</div>
+                            <p>Reportes generados</p>
+                            
+                            <a href="{% url 'reportes' %}" class="btn-custom btn-purple">
+                                Gestionar reportes <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-6">
+                        <div class="dashboard-card">
+                            <i class="bi bi-check-circle text-success icon"></i>
+                            <h4>Mis sugerencias</h4>
+                            <div class="number">{{ mis_sugerencias|default:"0" }}</div>
+                            <p>Sugerencias enviadas</p>
+                         
+                            <a href="{% url 'sugerencias' %}" class="btn-custom btn-green">
+                                Añadir sugerencia <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row g-4">
+                   
+                    <div class="col-md-6">
+                        <div class="dashboard-card">
+                            <i class="bi bi-geo-alt icon" style="color: #73c6d9;"></i>
+                            <h4>Catálogo de servicios</h4>
+                            <p class="mt-2">Explora todos los servicios<br>disponibles</p>
+                            <a href="#" class="btn-custom btn-cyan">
+                                Ver catálogo <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+
+                    
+                    <div class="col-md-6">
+                        <div class="dashboard-card">
+                            <i class="bi bi-gear icon" style="color: #ff7b00;"></i>
+                            <h4>Configuración perfil</h4>
+                            <p class="mt-2">Actualiza tu información<br>y preferencias</p>
+                            <a href="#" class="btn-custom btn-orange">
+                                Configurar perfil <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

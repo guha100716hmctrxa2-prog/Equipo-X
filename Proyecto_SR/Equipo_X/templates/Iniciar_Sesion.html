@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Hub - Iniciar Sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(125deg, #0b0a1f 0%, #1d1b52 50%, #2b296e 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .bg-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24rem;
+            color: rgba(10, 10, 30, 0.45);
+            z-index: 0;
+            pointer-events: none;
+            line-height: 0.8;
+        }
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+        .login-card {
+            background-color: rgba(34, 32, 84, 0.75);
+            border: 6px solid #4a489c;
+            border-radius: 35px;
+            padding: 2.5rem;
+            backdrop-filter: blur(5px);
+        }
+        .form-control-custom {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            height: 36px;
+            color: #1d1b52;
+            font-weight: 600;
+        }
+        .btn-login {
+            background-color: #4c49a6;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 45px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .btn-login:hover {
+            background-color: #625ec9;
+            color: white;
+        }
+        .serif-text {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column">
+
+    <i class="bi bi-person-fill bg-silhouette d-none d-lg-block"></i>
+
+    <!-- Logo superior izquierdo -->
+    <header class="container-fluid p-4 content-wrapper">
+        <a href="{% url 'inicio' %}" class="text-decoration-none text-white d-inline-flex align-items-center">
+            <img src="{% static 'imagenes/Equipo_x_imagen.png' %}" alt="School Hub" width="50" class="me-2">
+            <div class="lh-1 fw-bold">
+                <div>School</div>
+                <div class="ms-4">Hub</div>
+            </div>
+        </a>
+    </header>
+
+    <!-- Sección Principal -->
+    <main class="container my-auto py-4 content-wrapper">
+        <div class="row align-items-center justify-content-between g-5">
+            
+            <div class="col-lg-5 text-center text-lg-start">
+                <h1 class="fw-bold display-5 mb-3">¡BIENVENIDO<br>DE NUEVO!</h1>
+                <p class="fw-semibold mb-4 text-light">Inicia sesión para acceder a tu tablero y continua con tus actividades.</p>
+                
+                <div class="text-center d-inline-block mt-2">
+                    <i class="bi bi-person-circle" style="font-size: 6.5rem;"></i>
+                    <h3 class="serif-text mt-2">Tu proceso<br>comienza aqui</h3>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="login-card">
+                    <h3 class="text-center fw-normal mb-4">Iniciar sesión</h3>
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        
+                        <div class="mb-4">
+                            <label class="form-label fs-5">Correo electrónico / Usuario</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-envelope fs-2"></i>
+                                <input type="text" name="username" class="form-control form-control-custom" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fs-5">Contraseña</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-lock fs-2"></i>
+                                <input type="password" name="password" class="form-control form-control-custom" required>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-login mb-3">Iniciar Sesión</button>
+                            <p class="small mb-0">
+                                ¿No tienes cuenta? <a href="{% url 'registro' %}" class="text-decoration-none fw-semibold" style="color: #7b68ee;">Regístrate</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

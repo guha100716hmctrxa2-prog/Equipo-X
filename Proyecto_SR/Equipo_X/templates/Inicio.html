@@ -1,0 +1,122 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Hub - Inicio</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(105deg, #020205 0%, #090829 45%, #23249c 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar-custom {
+            border-bottom: 1px solid #9d50bb;
+            padding: 15px 0;
+        }
+        .subtitle-top {
+            color: #8f6ed5;
+            letter-spacing: 1px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            letter-spacing: 2px;
+        }
+        .btn-comenzar {
+            background: linear-gradient(90deg, #7f53ac 0%, #c471ed 100%);
+            border: none;
+            color: white;
+            padding: 10px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-comenzar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(196, 113, 237, 0.4);
+            color: white;
+        }
+        .feature-circle {
+            width: 60px;
+            height: 60px;
+            background-color: #a463f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+            font-size: 1.6rem;
+            transition: transform 0.3s;
+        }
+        .feature-item:hover .feature-circle {
+            transform: scale(1.1);
+            background-color: #b882f8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <header class="container-fluid px-4 px-md-5">
+        <div class="navbar-custom d-flex align-items-center">
+            <a href="{% url 'inicio' %}" class="text-decoration-none text-white d-inline-flex align-items-center">
+                <img src="{% static 'imagenes/Equipo_x_imagen.png' %}" alt="School Hub" width="45" class="me-3">
+                <span class="fw-bold fs-5">School Hub</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Contenido Central -->
+    <main class="container my-auto text-center py-5">
+        <p class="subtitle-top text-uppercase mb-2">PLATAFORMA EDUCATIVA Y ADMINISTRATIVA</p>
+        <h1 class="main-title mb-3">SCHOOL HUB</h1>
+        <p class="fs-5 mb-4 text-light">Una sola plataforma, muchos servicios</p>
+        
+        <a href="{% url 'login' %}" class="btn btn-comenzar mb-5">Comenzar</a>
+
+        <!-- 4 Íconos de servicios -->
+        <div class="row justify-content-center g-4 mt-2">
+            <div class="col-6 col-sm-3 col-md-2 feature-item">
+                <div class="feature-circle">
+                    <i class="bi bi-file-earmark-text"></i>
+                </div>
+                <p class="fw-semibold small">Reportes</p>
+            </div>
+            <div class="col-6 col-sm-3 col-md-2 feature-item">
+                <div class="feature-circle">
+                    <i class="bi bi-gear"></i>
+                </div>
+                <p class="fw-semibold small">Servicios</p>
+            </div>
+            <div class="col-6 col-sm-3 col-md-2 feature-item">
+                <div class="feature-circle">
+                    <i class="bi bi-book"></i>
+                </div>
+                <p class="fw-semibold small">Información</p>
+            </div>
+            <div class="col-6 col-sm-3 col-md-2 feature-item">
+                <div class="feature-circle">
+                    <i class="bi bi-people"></i>
+                </div>
+                <p class="fw-semibold small">Comunidad</p>
+            </div>
+        </div>
+    </main>
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

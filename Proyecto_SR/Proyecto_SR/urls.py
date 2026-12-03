@@ -16,8 +16,18 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from Equipo_X import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('Informacion/', views.Informacion, name='informacion'),
+    path('Inicio_Sesion/', views.Iniciar_Sesion, name='login'),
+    path('', views.Inicio, name='inicio'),
+    path('Perfil/', views.Perfil, name='perfil'),
+    path('Registro/', views.Registro, name='registro'),
+    path('Consultar_Registrar/', views.Consultar_Registrar, name='consultar_registrar'),
+    path('Reportes/', views.Reportes, name='reportes'),
+    path('Servicios/', views.Servicios, name='servicios'),
+    path('Sugerencias/', views.Sugerencias, name='sugerencias'),
+    path('Usuarios/', views.Usuarios, name='usuarios'),
 ]
-
