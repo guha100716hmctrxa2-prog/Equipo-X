@@ -4,12 +4,6 @@ from .models import Alumno, PersonalAdministrativo, Profesores
 
 # Create your views here.
 
-def Panel_Principal_U(request):
-    return render(request, 'Panel_Principal_U.html')
-
-def Panel_Principal_P(request):
-    return render(request, 'Panel_Principal_P.html')
-
 def Iniciar_Sesion(request):
     if request.method == 'POST':
         dato_usuario = request.POST.get('usuario', '').strip()
@@ -92,6 +86,11 @@ def login_view(request):
 
 def Inicio(request):
     return render(request, 'Inicio.html')
+def Panel_Principal_U(request):
+    return render(request, 'Panel_Principal_U.html')
+
+def Panel_Principal_P(request):
+    return render(request, 'Panel_Principal_P.html')
 
 def Perfil(request):
     return render(request, 'Perfil.html')
@@ -107,6 +106,7 @@ def Registro(request):
         numero_empleado = request.POST.get('numero_empleado', '').strip()
         area = request.POST.get('area', '').strip()
         correo = request.POST.get('email', '').strip()
+        foto = request.FILES.get('foto')
         password1 = request.POST.get('password1', '')
         password2 = request.POST.get('password2', '')
 
@@ -142,6 +142,7 @@ def Registro(request):
                 apellidos=apellidos,
                 sexo=sexo,
                 correo=correo,
+                foto=foto,
                 no_control=no_control,
                 contrasenia=password1,
                 estadisticas='',
@@ -168,6 +169,7 @@ def Registro(request):
                 nombre=nombre,
                 apellido=apellidos,
                 correo=correo,
+                foto=foto,
                 numero_empleado=numero_empleado,
                 area=area,
                 contrasenia=password1,
@@ -193,6 +195,7 @@ def Registro(request):
             PersonalAdministrativo.objects.create(
                 nombre=nombre,
                 correo=correo,
+                foto=foto,
                 numero_empleado=numero_empleado,
                 area=area,
                 contrasenia=password1,
@@ -211,12 +214,14 @@ def Registro(request):
 
     return render(request, 'Registro.html')
 
-
-def Consultar_Registrar(request):
-    return render(request, 'Consultar_Registrar.html')
+def Reportar_Consulta(request):
+    return render(request, 'Reportar_Consulta.html')
 
 def Reportes(request):
     return render(request, 'Reportes.html')
+
+def Reportes_A(request):
+    return render(request, 'Reportes_A.html')
 
 def Servicios(request):
     return render(request, 'Servicios.html')

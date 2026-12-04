@@ -1,0 +1,232 @@
+<!-- 1. DECLARACIÓN DEL TIPO DE DOCUMENTO -->
+<!DOCTYPE html> <!-- Le dice al navegador que este es un archivo HTML5 (el estándar actual) -->
+<html lang="es"> <!-- Abre la etiqueta principal y define que el idioma es español -->
+
+<head>
+    <!-- 2. CONFIGURACIÓN DE LA PÁGINA -->
+    <meta charset="UTF-8"> <!-- Permite que se vean bien las tildes y la letra 'ñ' -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la página al ancho de celulares y computadoras -->
+    <title>Panel Principal - School Hub</title> <!-- El texto que sale en la pestañita del navegador -->
+    
+    <!-- 3. ENLACES A LIBRERÍAS EXTERNAS -->
+    <!-- Bootstrap: Nos da los estilos base y el sistema de columnas -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons: Nos da los iconos (casita, usuario, engranaje, etc.) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- 4. NUESTROS ESTILOS PERSONALIZADOS (CSS) -->
+    <style>
+        /* --- ESTILOS GENERALES DE LA PÁGINA --- */
+        body {
+            background-color: #1e1b4b; /* Color de fondo de toda la pantalla (azul muy oscuro) */
+            color: white; /* Color del texto por defecto */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipo de letra moderna */
+            padding: 20px; /* Deja un espacio de 20px alrededor para que no pegue al borde */
+        }
+
+        /* --- ESTILOS DEL MENÚ LATERAL (IZQUIERDA) --- */
+        .menu-lateral {
+            background-color: #2a2b5e; /* Color de fondo del menú */
+            border-radius: 30px; /* Redondea las esquinas */
+            padding: 30px 20px; /* Espacio interno (arriba/abajo 30px, izquierda/derecha 20px) */
+            min-height: 85vh; /* Altura mínima del 85% de la pantalla (vh = viewport height) */
+            position: relative; /* Permite que el nombre de usuario se pueda posicionar libremente dentro */
+        }
+
+        /* Estilos para los enlaces (botones) del menú */
+        .menu-lateral a {
+            color: white; /* Texto blanco */
+            text-decoration: none; /* Quita el subrayado feo de los enlaces */
+            display: flex; /* Alinea el icono y el texto en la misma línea */
+            align-items: center; /* Centra el icono y el texto verticalmente */
+            padding: 10px 15px; /* Espacio interno */
+            margin-bottom: 10px; /* Separación entre un botón y otro */
+            border-radius: 20px; /* Botones redonditos */
+        }
+        
+        /* Cuando pasas el mouse por encima o el botón está activo */
+        .menu-lateral a:hover, .menu-lateral a.active {
+            background-color: #5a5db8; /* Cambia el fondo a un morado más claro */
+        }
+
+        /* El nombre del usuario abajo del menú */
+        .nombre-usuario {
+            position: absolute; /* Lo saca del flujo normal para pegarlo donde queramos */
+            bottom: 30px; /* Lo pega 30px del borde inferior */
+            left: 30px; /* Lo pega 30px del borde izquierdo */
+            font-weight: bold; /* Texto en negrita */
+            font-size: 1.2rem; /* Tamaño de letra un poco más grande */
+        }
+
+        /* --- ESTILOS DEL BANNER DE BIENVENIDA --- */
+        .banner {
+            /* Crea un degradado de izquierda a derecha entre dos morados/azules */
+            background: linear-gradient(to right, #3b3b98, #b06ab3); 
+            border-radius: 30px; /* Esquinas redondeadas */
+            padding: 40px; /* Espacio interno grande */
+            margin-bottom: 20px; /* Separación con lo que está abajo */
+            position: relative; /* Preparado por si queremos poner un icono flotando */
+            overflow: hidden; /* Si algo se sale del banner, se oculta (ej. imágenes) */
+        }
+
+        /* --- ESTILOS DE LAS TARJETAS (CUADROS DEL CENTRO) --- */
+        .tarjeta {
+            background-color: #333467; /* Fondo morado un poco más claro que el general */
+            border-radius: 20px; /* Esquinas redondeadas */
+            padding: 25px; /* Espacio interno */
+            margin-bottom: 20px; /* Separación entre tarjetas */
+            height: 100%; /* Obliga a que todas las tarjetas midan lo mismo de alto */
+        }
+
+        /* Títulos dentro de las tarjetas */
+        .tarjeta h4 {
+            font-size: 1.4rem; /* Tamaño mediano */
+            font-weight: 400; /* Grosor de letra normal (no tan gorda) */
+        }
+
+        /* --- ESTILOS DE LOS BOTONES DENTRO DE LAS TARJETAS --- */
+        .boton-tarjeta {
+            display: flex; /* Activa el modo flexbox (cajas flexibles) */
+            justify-content: space-between; /* Pone el texto a la izquierda y la flecha a la derecha */
+            align-items: center; /* Centra todo verticalmente */
+            color: white; /* Texto blanco */
+            text-decoration: none; /* Sin subrayado */
+            padding: 10px 20px; /* Espacio interno */
+            border-radius: 20px; /* Bordes redondos */
+            margin-top: 15px; /* Separación con el texto de arriba */
+        }
+        
+        /* Efecto al pasar el mouse por los botones */
+        .boton-tarjeta:hover {
+            color: white; /* Mantiene el texto blanco */
+            opacity: 0.9; /* Hace que el botón se vea un poquito transparente (efecto de clic) */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 5. CONTENEDOR PRINCIPAL (Bootstrap) -->
+    <!-- container-fluid ocupa todo el ancho de la pantalla -->
+    <div class="container-fluid">
+        <!-- row agrupa columnas -->
+        <div class="row">
+            
+            <!-- ================= MENÚ LATERAL ================= -->
+            <!-- col-md-3 significa: En pantallas medianas/grandes, ocupa 3 de 12 columnas (25% del ancho) -->
+            <div class="col-md-3 mb-4"> <!-- mb-4 es un margen inferior de Bootstrap -->
+                <div class="menu-lateral">
+                    
+                    <h3 class="mb-4">SCHOOL HUB</h3> <!-- Título del menú -->
+                    
+                    <!-- Enlaces. El '#' significa que por ahora no lleva a ninguna página -->
+                    <a href="#" class="active"><i class="bi bi-house-door me-2"></i> Inicio</a>
+                    <a href="#"><i class="bi bi-person me-2"></i> Historial</a>
+                    <a href="#"><i class="bi bi-file-earmark-text me-2"></i> Perfil</a>
+                    <!-- me-2 significa "margin-end" (margen a la derecha del icono) -->
+
+                    <!-- Nombre del usuario logueado. 
+                         |upper es un filtro de Django que pone el texto en MAYÚSCULAS -->
+                    <div class="nombre-usuario">
+                        {{ user.username|upper }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= CONTENIDO DE LA DERECHA ================= -->
+            <!-- col-md-9 significa: Ocupa 9 de las 12 columnas (75% del ancho) -->
+            <div class="col-md-9">
+                
+                <!-- Botón de usuario arriba a la derecha -->
+                <!-- d-flex y justify-content-end alinean el contenido a la derecha -->
+                <div class="d-flex justify-content-end mb-3">
+                    <div style="background-color: #5a5db8; padding: 8px 20px; border-radius: 20px;">
+                        <i class="bi bi-person-circle me-2"></i> {{ user.username }}
+                    </div>
+                </div>
+
+                <!-- Banner de Bienvenida -->
+                <div class="banner">
+                    <!-- Muestra el nombre del usuario. 
+                         |capfirst pone la primera letra en mayúscula.
+                         |default:"Usuario" dice: "si está vacío, escribe 'Usuario'" -->
+                    <h2>¡Bienvenido, {{ user.username|capfirst|default:"Usuario" }}!</h2>
+                    <p class="mb-0">Aquí puedes gestionar tus reportes y acceder a las diferentes opciones del sistema.</p>
+                </div>
+
+                <!-- Primera fila de tarjetas -->
+                <div class="row">
+                    
+                    <!-- Tarjeta Reportes (Mitad de la pantalla: col-md-6) -->
+                    <div class="col-md-6">
+                        <div class="tarjeta">
+                            <!-- Icono de archivo. El color se aplica directo en el HTML -->
+                            <i class="bi bi-file-earmark-text" style="font-size: 2.5rem; color: #d983ff;"></i>
+                            <h4 class="mt-3">Mis reportes</h4> <!-- mt-3 es margen superior -->
+                            
+                            <!-- Muestra la variable mis_reportes que viene de views.py. 
+                                 Si está vacía, muestra un 0 -->
+                            <p style="font-size: 1.5rem; margin-bottom: 0;">{{ mis_reportes|default:"0" }}</p>
+                            <p class="text-muted">Reportes generados</p>
+                            
+                            <!-- {% url '...' %} es la forma correcta en Django de enlazar a otras vistas -->
+                            <a href="{% url 'reportar_problema' %}" class="boton-tarjeta" style="background-color: #6c63ff;">
+                                Gestionar reportes <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Sugerencias -->
+                    <div class="col-md-6">
+                        <div class="tarjeta">
+                            <i class="bi bi-check-circle" style="font-size: 2.5rem; color: #00d26a;"></i>
+                            <h4 class="mt-3">Mis sugerencias</h4>
+                            
+                            <!-- Variable mis_sugerencias desde views.py -->
+                            <p style="font-size: 1.5rem; margin-bottom: 0;">{{ mis_sugerencias|default:"0" }}</p>
+                            <p class="text-muted">Sugerencias enviadas</p>
+                            
+                            <a href="{% url 'agregar_sugerencia' %}" class="boton-tarjeta" style="background-color: #00d26a;">
+                                Añadir sugerencia <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Segunda fila de tarjetas -->
+                <div class="row">
+                   
+                    <!-- Tarjeta Catálogo -->
+                    <div class="col-md-6">
+                        <div class="tarjeta">
+                            <i class="bi bi-geo-alt" style="font-size: 2.5rem; color: #73c6d9;"></i>
+                            <h4 class="mt-3">Catálogo de servicios</h4>
+                            <p class="text-muted">Explora todos los servicios disponibles</p>
+                            
+                            <a href="#" class="boton-tarjeta" style="background-color: #73c6d9; color: #1e1b4b;">
+                                Ver catálogo <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Ubicación (Nota: le cambiaste el nombre de Configuración a Ubicación) -->
+                    <div class="col-md-6">
+                        <div class="tarjeta">
+                            <i class="bi bi-gear" style="font-size: 2.5rem; color: #ff7b00;"></i>
+                            <h4 class="mt-3">Ubicación</h4>
+                            <p class="text-muted">Accede a las ubicaciones del plantel</p>
+                            
+                            <!-- Aquí pusiste un enlace real a la página del CECYTEM. 
+                                 Nota que no lleva {% url %} porque es una página externa -->
+                            <a href="https://cecytem.edomex.gob.mx/planteles" class="boton-tarjeta" style="background-color: #ff9900;">
+                                Ver ubicaciones <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

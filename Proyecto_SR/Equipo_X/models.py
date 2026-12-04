@@ -51,7 +51,7 @@ class PersonalAdministrativo(models.Model):
 class Profesores(models.Model):
     id_Profesor = models.AutoField(primary_key=True)
     foto = models.ImageField(upload_to='profesores/', null=True, blank=True)
-    username = models.CharField(max_length=50, unique=True)
+    username = models.CharField(max_length=150, default="profesor")
     nombre = models.CharField(max_length=50)
     apellidos = models.CharField(max_length=50)
     contrasenia = models.CharField(max_length=150)

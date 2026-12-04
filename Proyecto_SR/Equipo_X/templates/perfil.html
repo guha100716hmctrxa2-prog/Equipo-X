@@ -1,4 +1,3 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -21,20 +20,24 @@
         }
         .forma-fondo-1 {
             position: absolute;
-            top: -10%; left: -10%;
-            width: 40vw; height: 60vh;
+            top: -5%; left: -5%;
+            width: 35vw; height: 50vh;
             background: linear-gradient(135deg, #3a6df0, #7b5cff);
             border-radius: 0 0 50% 50%;
             transform: rotate(15deg);
-            z-index: -1;
+            z-index: 0; 
         }
         .forma-fondo-2 {
             position: absolute;
-            bottom: -20%; right: -10%;
-            width: 50vw; height: 50vh;
+            bottom: -15%; right: -5%;
+            width: 45vw; height: 50vh;
             background: linear-gradient(135deg, #2b4be0, #4a3aff);
             border-radius: 50% 50% 0 0;
-            z-index: -1;
+            z-index: 0;
+        }
+        header, main {
+            position: relative;
+            z-index: 10; 
         }
         .btn-inicio {
             background: linear-gradient(to right, #e9d5ff, #d8b4fe);
@@ -44,8 +47,9 @@
             font-weight: bold;
             border: none;
             text-decoration: none;
-            width: 120px; /* Ancho fijo para el botón Inicio */
+            width: 120px;
             text-align: center;
+            display: inline-block;
         }
         .btn-panel {
             background: linear-gradient(to right, #a78bfa, #d8b4fe);
@@ -55,26 +59,27 @@
             font-weight: bold;
             border: none;
             text-decoration: none;
-            width: 300px; /* Ancho fijo para el botón Panel */
+            width: 280px;
             text-align: center;
+            display: inline-block;
         }
         .tarjeta-perfil {
             background-color: #241c4d; 
-            border: 5px solid #d58bfa; 
-            border-radius: 30px;
-            padding: 30px;
+            border: 4px solid #d58bfa; 
+            border-radius: 25px;
+            padding: 20px 30px; 
             width: 100%;
-            max-width: 450px; /* Evita que se estire demasiado */
-            box-shadow: 0 0 20px rgba(213, 139, 250, 0.4);
+            max-width: 420px; 
+            box-shadow: 0 0 20px rgba(213, 139, 250, 0.3);
             text-align: left;
-            margin: 0 auto; /* Centra la tarjeta */
+            margin: 0 auto; 
         }
         .icono-perfil {
             border: 2px solid white;
-            border-radius: 10px;
+            border-radius: 8px;
             padding: 5px 10px;
             color: white;
-            font-size: 24px;
+            font-size: 20px;
         }
         .titulo-perfil {
             background: linear-gradient(to right, #d8b4fe, #f0abfc);
@@ -84,27 +89,33 @@
             border-radius: 20px;
             text-align: center;
             flex-grow: 1; 
+            font-size: 14px;
         }
         .input-caja {
             background: linear-gradient(to right, #a78bfa, #60a5fa);
             border: none;
-            border-radius: 20px;
-            padding: 12px 20px;
+            border-radius: 15px;
+            padding: 8px 15px; 
             color: white;
             width: 100%;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             font-weight: 500;
+            font-size: 14px;
+            box-sizing: border-box; 
         }
-        
         .input-caja:focus {
             outline: none;
             background: linear-gradient(to right, #8b5cf6, #3b82f6);
         }
+        .input-caja option {
+            background-color: #241c4d;
+            color: white;
+        }
         .label-caja {
             color: white;
-            font-size: 14px;
-            margin-left: 10px;
-            margin-bottom: 5px;
+            font-size: 13px;
+            margin-left: 5px;
+            margin-bottom: 4px;
             display: block;
         }
         .btn-guardar {
@@ -117,34 +128,72 @@
             margin: 10px auto 0 auto;
             display: block;
             font-weight: bold;
+            font-size: 14px;
+            box-sizing: border-box;
         }
         .circulo-avatar {
-            width: 250px;
-            height: 250px;
+            width: 220px;
+            height: 220px;
             background-color: #5c5ce0;
             border-radius: 50%;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
-            margin: 0 auto; /* Centra el avatar */
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            margin: 0 auto 20px auto; 
+        }
+        #preview-avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            display: none; 
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 2;
         }
         .cabeza {
-            width: 90px;
-            height: 90px;
+            width: 80px;
+            height: 80px;
             background-color: #bfdbfe;
             border-radius: 50%;
             position: absolute;
-            top: 40px;
-            left: 80px;
+            top: 35px;
+            left: 70px;
+            z-index: 1;
         }
         .cuerpo {
-            width: 170px;
-            height: 110px;
+            width: 150px;
+            height: 100px;
             background-color: #bfdbfe;
             border-radius: 50% 50% 0 0;
             position: absolute;
             bottom: -10px;
-            left: 40px;
+            left: 35px;
+            z-index: 1;
+        }
+        .caja-foto {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed #d8b4fe;
+            border-radius: 20px;
+            padding: 15px;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .input-file-oculto {
+            display: none;
+        }
+        .btn-subir-foto {
+            background: linear-gradient(to right, #a78bfa, #60a5fa);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            display: inline-block;
+            margin-top: 10px;
         }
     </style>
 </head>
@@ -154,55 +203,79 @@
     <header class="container pt-4">
         <div class="d-flex align-items-center justify-content-between">
             <h2 class="fw-bold fs-4 m-0">School Hub</h2>
-            <div class="d-flex gap-3 pe-4">
-                <a href="#" class="btn-inicio">Inicio</a>
-                <a href="#" class="btn-panel">Panel de usuario</a>
+            <div class="d-flex gap-3 pe-2">
+                <a href="blanco" class="btn-inicio">Inicio</a>
+                <a href="blanco" class="btn-panel">Panel de usuario</a>
             </div>
         </div>
     </header>
-    <main class="container mt-5 pt-4">
-        <div class="row justify-content-center align-items-center g-5">
-            
-            <div class="col-lg-6 col-md-6 d-flex justify-content-center">
-                <div class="tarjeta-perfil">
-                    
-                    <div class="d-flex align-items-center gap-2 mb-4">
-                        <div class="icono-perfil">
-                            <i class="bi bi-person-vcard"></i>
+    <main class="container mt-4">
+        <div class="row justify-content-center align-items-center g-4">   
+            <form method="POST" action="" enctype="multipart/form-data" class="row w-100 justify-content-center align-items-center g-4 m-0 p-0">
+                <div class="col-lg-6 col-md-6 d-flex justify-content-center">
+                    <div class="tarjeta-perfil">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <div class="icono-perfil">
+                                <i class="bi bi-person-vcard"></i>
+                            </div>
+                            <div class="titulo-perfil">MI PERFIL</div>
                         </div>
-                        <div class="titulo-perfil">MI PERFIL</div>
-                    </div>
-                    <form>
+                        <label class="label-caja">Tipo de cuenta:</label>
+                        <select class="input-caja" name="tipo_cuenta" required>
+                            <option value="" disabled selected>Selecciona una opción</option>
+                            <option value="alumno">Alumno</option>
+                            <option value="profesor">Profesor</option>
+                            <option value="administrativo">Administrativo</option>
+                        </select>
                         <label class="label-caja">Nombre(s):</label>
-                        <input type="text" class="input-caja" placeholder="">
+                        <input type="text" class="input-caja" name="nombre" required>
                         <label class="label-caja">Correo Electrónico:</label>
-                        <input type="email" class="input-caja" placeholder="">
+                        <input type="email" class="input-caja" name="correo" required>
                         <label class="label-caja">No.control:</label>
-                        <input type="text" class="input-caja" placeholder="">
-                        <button type="button" class="btn-guardar">Guardar</button>
-                    </form>
+                        <input type="text" class="input-caja" name="no_control" required>
+                        <button type="submit" class="btn-guardar">Guardar</button>
+                    </div>
                 </div>
-            </div>
-            <div class="col-lg-6 col-md-6 d-flex justify-content-center">
-                <div class="circulo-avatar">
-                    <div class="cabeza"></div>
-                    <div class="cuerpo"></div>
+                <div class="col-lg-6 col-md-6 d-flex flex-column align-items-center justify-content-center">
+                    <div class="circulo-avatar">
+                        <img id="preview-avatar" src="" alt="Foto de perfil">
+                        <div class="cabeza"></div>
+                        <div class="cuerpo"></div>
+                    </div>
+                    <div class="caja-foto">
+                        <label class="label-caja text-center m-0" style="font-size: 15px;">Subir foto de perfil:</label>
+                        <input type="file" id="foto_input" name="foto_perfil" class="input-file-oculto" accept="image/*" required>
+                        <label for="foto_input" class="btn-subir-foto">
+                            <i class="bi bi-upload"></i> Elegir imagen
+                        </label>
+                        <div id="nombre_archivo" class="mt-2 text-white" style="font-size: 12px; opacity: 0.8;">Ningún archivo seleccionado</div>
+                    </div>
                 </div>
-            </div>
+            </form>
         </div>
     </main>
-    <ul>
-    <li><a href="{% url 'informacion' %}">Información</a></li>
-    <li><a href="{% url 'login' %}">Iniciar Sesión</a></li>
-    <li><a href="{% url 'inicio' %}">Inicio</a></li>
-    <li><a href="{% url 'perfil' %}">Perfil</a></li>
-    <li><a href="{% url 'registro' %}">Registro</a></li>
-    <li><a href="{% url 'consultar_registrar' %}">Reportar Consumo</a></li>
-    <li><a href="{% url 'reportes' %}">Reportes</a></li>
-    <li><a href="{% url 'servicios' %}">Servicios</a></li>
-    <li><a href="{% url 'sugerencias' %}">Sugerencias</a></li>
-    <li><a href="{% url 'usuarios' %}">Usuarios</a></li>
-    
-</ul>
+    <script>
+        document.getElementById('foto_input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            
+            if (file) {
+                document.getElementById('nombre_archivo').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const imgPreview = document.getElementById('preview-avatar');
+                    imgPreview.src = event.target.result;
+                    imgPreview.style.display = 'block'; 
+                    document.querySelector('.cabeza').style.display = 'none';
+                    document.querySelector('.cuerpo').style.display = 'none';
+                }
+                reader.readAsDataURL(file);
+            } else {
+                document.getElementById('nombre_archivo').textContent = "Ningún archivo seleccionado";
+                document.getElementById('preview-avatar').style.display = 'none';
+                document.querySelector('.cabeza').style.display = 'block';
+                document.querySelector('.cuerpo').style.display = 'block';
+            }
+        });
+    </script>
 </body>
 </html>

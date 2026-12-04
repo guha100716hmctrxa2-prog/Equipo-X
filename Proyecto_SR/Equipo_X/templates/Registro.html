@@ -105,8 +105,7 @@
                         {% endfor %}
                     </div>
                 {% endif %}
-
-                <form method="POST">
+                <form method="POST" enctype="multipart/form-data"></form>
                     {% csrf_token %}
 
                     <div class="register-box">
@@ -189,6 +188,14 @@
                             <label for="id_email" class="col-sm-5 col-form-label text-sm-end serif-font fs-5">Correo electrónico:</label>
                             <div class="col-sm-7">
                                 <input id="id_email" type="email" name="email" class="form-control form-control-flat" required>
+                            </div>
+                        </div>
+
+                        <!-- Foto de perfil (opcional) -->
+                        <div class="row mb-3 align-items-center">
+                            <label for="id_foto" class="col-sm-5 col-form-label text-sm-end serif-font fs-5">Foto de perfil (opcional):</label>
+                            <div class="col-sm-7">
+                                <input id="id_foto" type="file" name="foto" accept="image/*" class="form-control form-control-flat">
                             </div>
                         </div>
 

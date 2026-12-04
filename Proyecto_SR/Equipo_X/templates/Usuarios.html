@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es">        
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Hub - Usuarios</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #242044;
+            min-height: 100vh;
+        }
+        .pagina {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(145deg, rgba(148, 76, 219, 0.9), transparent 25%),
+                #242044;
+        }
+     
+        header {
+            height: 122px;
+            margin: 0 4%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .logo {
+            width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+        .logo-x {
+            font-size: 65px;
+            font-weight: bold;
+            font-style: italic;
+            color: #e72b91;
+            text-shadow: 4px 3px #080512;
+        }
+        .logo-texto {
+            font-size: 20px;
+            line-height: 1.5;
+        }
+        .logo-texto span {
+            font-weight: normal;
+        }
+      
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex: 1;
+        }
+        nav a {
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            background: linear-gradient(100deg, #7951ff, #efa0f5);
+            border-radius: 35px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            transform: scale(1.04);
+            filter: brightness(1.15);
+        }
+        .inicio {
+            width: 145px;
+        }
+        .panel {
+            width: min(510px, 70%);
+        }
+        .linea {
+            height: 2px;
+            background: #d15ee8;
+            margin: 0 4%;
+        }
+     
+        main {
+            width: 72%;
+            margin: 30px auto;
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 46px;
+            margin-bottom: 25px;
+        }
+        .agregar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 15px;
+        }
+        button {
+            border: none;
+            border-radius: 25px;
+            padding: 12px 25px;
+            color: white;
+            font-size: 15px;
+            background: linear-gradient(100deg, #7951ff, #efa0f5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            transform: scale(1.04);
+        }
+  
+        .tabla {
+            width: 100%;
+            min-height: 500px;
+            border: 4px solid #080710;
+            background: rgba(36, 32, 68, 0.75);
+        }
+        .usuario {
+            height: 103px;
+            display: flex;
+            border-bottom: 2px solid #914cff;
+        }
+        .usuario:last-child {
+            border-bottom: none;
+        }
+        .icono {
+            width: 140px;
+            min-width: 140px;
+            border-right: 3px solid #9250ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icono svg {
+            width: 75px;
+            height: 75px;
+            stroke: #ed9bfa;
+            stroke-width: 2;
+            fill: none;
+        }
+        .informacion {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 28px;
+            gap: 13px;
+            color: #9954ff;
+        }
+        .informacion h3 {
+            font-size: 17px;
+            font-weight: normal;
+        }
+        .informacion p {
+            font-size: 15px;
+        }
+        /* Decoracion */
+        .circulo {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: linear-gradient(130deg, #5140bd, #3445ed);
+            right: -210px;
+            bottom: -190px;
+        }
+        /* Formulario */
+        .ventana {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 10;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .formulario {
+            width: 350px;
+            max-width: 100%;
+            background: #242044;
+            border: 2px solid #b35aff;
+            border-radius: 12px;
+            padding: 25px;
+        }
+        .formulario h2 {
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .formulario input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #302a55;
+            border: 1px solid #9954ff;
+            border-radius: 7px;
+            color: white;
+            outline: none;
+        }
+        .formulario input::placeholder {
+            color: #cdb5e9;
+        }
+        .acciones {
+            display: flex;
+            gap: 10px;
+        }
+        .acciones button {
+            flex: 1;
+        }
+        .cancelar {
+            background: #494263;
+        }
+       
+        @media (max-width: 750px) {
+            header {
+                height: auto;
+                padding: 20px 0;
+                flex-direction: column;
+                gap: 20px;
+            }
+            .logo {
+                width: 100%;
+                justify-content: center;
+            }
+            nav {
+                width: 100%;
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav a {
+                width: 100%;
+            }
+            main {
+                width: 94%;
+                margin-top: 30px;
+            }
+            h1 {
+                font-size: 29px;
+            }
+            .tabla {
+                min-height: 400px;
+            }
+            .icono {
+                width: 85px;
+                min-width: 85px;
+            }
+            .icono svg {
+                width: 55px;
+                height: 55px;
+            }
+            .informacion {
+                padding-left: 12px;
+            }
+            .informacion h3,
+            .informacion p {
+                font-size: 12px;
+            }
+            .circulo {
+                width: 250px;
+                height: 250px;
+                right: -150px;
+                bottom: -120px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="pagina">
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-x">X</span>
+            <span class="logo-texto">
+                <strong>School</strong><br>
+                <span>Hub</span>
+            </span>
+        </a>
+        <nav>
+            <a href="index.html" class="inicio">Inicio</a>
+            <a href="panel.html" class="panel">Panel de usuario</a>
+        </nav>
+    </header>
+    <div class="linea"></div>
+    <main>
+        <h1>Usuarios registrados</h1>
+        <div class="agregar">
+            <button onclick="abrirFormulario()">
+                + Agregar usuario
+            </button>
+        </div>
+        <section class="tabla" id="listaUsuarios"></section>
+    </main>
+    <div class="circulo"></div>
+</div>
+<div class="ventana" id="ventana">
+    <div class="formulario">
+        <h2>Nuevo usuario</h2>
+        <input
+            type="text"
+            id="nombre"
+            placeholder="Nombre completo"
+        >
+        <input
+            type="email"
+            id="correo"
+            placeholder="Correo electrónico"
+        >
+        <div class="acciones">
+            <button onclick="guardarUsuario()">
+                Guardar
+            </button>
+            <button class="cancelar" onclick="cerrarFormulario()">
+                Cancelar
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+   let usuarios = [];
+   localStorage.removeItem("usuarios");
+    const lista = document.getElementById("listaUsuarios");
+   
+    function mostrarUsuarios() {
+        lista.innerHTML = "";
+        usuarios.forEach(function(usuario) {
+            let fila = document.createElement("div");
+            fila.className = "usuario";
+            fila.innerHTML = `
+                <div class="icono">
+                    <svg viewBox="0 0 70 70">
+                        <circle cx="35" cy="23" r="10"></circle>
+                        <path d="M18 55v-5c0-9 7-15 17-15"></path>
+                    </svg>
+                </div>
+                <div class="informacion">
+                    <h3></h3>
+                    <p></p>
+                </div>
+            `;
+            fila.querySelector("h3").textContent = usuario.nombre;
+            fila.querySelector("p").textContent = usuario.correo;
+            lista.appendChild(fila);
+        });
+    }
+ 
+    function abrirFormulario() {
+        document.getElementById("ventana").style.display = "flex";
+    }
+  
+    function cerrarFormulario() {
+        document.getElementById("ventana").style.display = "none";
+    }
+  
+    function guardarUsuario() {
+        let nombre = document.getElementById("nombre").value.trim();
+        let correo = document.getElementById("correo").value.trim();
+        if (nombre === "" || correo === "") {
+            alert("Completa todos los campos.");
+            return;
+        }
+        usuarios.push({
+            nombre: nombre,
+            correo: correo
+        });
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+        mostrarUsuarios();
+        document.getElementById("nombre").value = "";
+        document.getElementById("correo").value = "";
+        cerrarFormulario();
+    }
+   
+    mostrarUsuarios();
+</script>
+</body>
+</html>

@@ -1,0 +1,612 @@
+#Ricardo
+<!DOCTYPE html>
+<html lang="es">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Hub - Servicios Disponibles</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Montserrat:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <style>
+{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+      }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #190e2b;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+     }
+
+
+        .bg-circle-left {
+            position: absolute;
+            bottom: -150px;
+            left: -100px;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, rgba(164, 94, 229, 0.5) 0%, rgba(25, 14, 43, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+    }
+
+
+        .bg-circle-right {
+            position: absolute;
+            bottom: -100px;
+            right: -80px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(213, 133, 242, 0.45) 0%, rgba(25, 14, 43, 0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px 50px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            width: 100%;
+            max-width: 1050px;
+     }
+        .nav-btn {
+            background: linear-gradient(90deg, #8b5cf6 0%, #f5b0f5 100%);
+            border: none;
+            border-radius: 30px;
+            padding: 12px 32px;
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            text-align: center;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 176, 245, 0.4);
+     }
+        .nav-btn.active-nav {
+            box-shadow: 0 0 0 3px #ffffff;
+        }
+
+
+        .nav-btn-large {
+            flex: 1;
+      }
+        main {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 10px 20px 40px;
+            width: 100%;
+            flex: 1;
+        }
+
+
+        .view {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            animation: fadeIn 0.25s ease;
+      }
+        .view.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+        }
+        .subtitle {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+        .search-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 45px;
+        }
+        .search-icon {
+            font-size: 2.4rem;
+            color: #4a6ee0;
+            transform: scaleX(-1);
+        }
+        .search-input-box {
+            background: linear-gradient(90deg, #f3a6f3 0%, #f8c2f8 100%);
+            border-radius: 35px;
+            padding: 12px 35px;
+            width: 240px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        .search-input-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            color: #ffffff;
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .search-input-box input::placeholder {
+            color: #ffffff;
+            opacity: 0.95;
+     }
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 35px;
+            max-width: 780px;
+        }
+        .card {
+            background: linear-gradient(90deg, #3b449c 0%, #1d75d8 100%);
+            width: 340px;
+            height: 115px;
+            border-radius: 6px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+    }
+        .card-icon {
+            width: 65px;
+            height: 65px;
+            background-color: #d9e2ec;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #334e68;
+            font-size: 2.2rem;
+            flex-shrink: 0;
+        }
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            padding-left: 15px;
+  }
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+     }
+        .btn-ir {
+            background: linear-gradient(90deg, #e082e0 0%, #f5b5f5 100%);
+            border: none;
+            border-radius: 20px;
+            padding: 4px 28px;
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            align-self: flex-end;
+            transition: opacity 0.2s;
+    }
+        .btn-ir:hover {
+            opacity: 0.85;
+        }
+        .module-box {
+            background: rgba(59, 68, 156, 0.35);
+            border: 1px solid rgba(245, 176, 245, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            max-width: 720px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 12px;
+     }
+        .btn-volver {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn-volver:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px;
+            background: rgba(25, 14, 43, 0.6);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            gap: 15px;
+        }
+
+
+        .info-row input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            padding: 4px 8px;
+            outline: none;
+            flex: 1;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            color: #f5b0f5;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #8b5cf6;
+            background: #190e2b;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+
+        .btn-action {
+            background: linear-gradient(90deg, #8b5cf6 0%, #f5b0f5 100%);
+            border: none;
+            border-radius: 20px;
+            padding: 10px 24px;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+      }
+        .btn-action:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: linear-gradient(90deg, #3b449c, #8b5cf6);
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+      }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <div class="bg-circle-left"></div>
+    <div class="bg-circle-right"></div>
+
+
+    <header>
+        <nav>
+            <button class="nav-btn active-nav" id="btn-inicio" onclick="mostrarVista('inicio')">Inicio</button>
+            <button class="nav-btn" id="btn-usuario" onclick="mostrarVista('usuario')">Usuario</button>
+            <button class="nav-btn nav-btn-large" id="btn-panel" onclick="mostrarVista('panel')">Panel de
+                usuario</button>
+        </nav>
+    </header>
+
+
+    <main>
+       
+        <section id="view-inicio" class="view active">
+            <h1>SERVICIOS DISPONIBLES</h1>
+            <div class="subtitle">CONSULTA</div>
+
+
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <div class="search-input-box">
+                    <input type="text" id="buscador" placeholder="Buscar..." onkeyup="filtrarServicios()">
+                </div>
+            </div>
+
+
+            <div class="cards-grid" id="listaServicios">
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-dollar-sign"></i></div>
+                    <div class="card-content">
+                        <div class="card-title">Pagos y<br>Colegiaturas</div>
+                        <button class="btn-ir" onclick="mostrarVista('pagos')">Ir</button>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                    <div class="card-content">
+                        <div class="card-title">Trámites<br>Escolares</div>
+                        <button class="btn-ir" onclick="mostrarVista('tramites')">Ir</button>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <div class="card-content">
+                        <div class="card-title">Biblioteca<br>Digital</div>
+                        <button class="btn-ir" onclick="mostrarVista('biblioteca')">Ir</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="view-usuario" class="view">
+            <h1>PERFIL DE USUARIO</h1>
+            <div class="subtitle">DATOS DEL ALUMNO</div>
+            <div class="module-box">
+                <div class="module-header">
+                    <h3>Información Personal</h3>
+                    <button class="btn-volver" onclick="mostrarVista('inicio')">← Volver</button>
+                </div>
+                <div class="form-group">
+                    <label>Nombre Completo:</label>
+                    <input type="text" id="perfilNombre" placeholder="Ingresa tu nombre completo...">
+                </div>
+                <div class="form-group">
+                    <label>Matrícula:</label>
+                    <input type="text" id="perfilMatricula" placeholder="Ingresa tu matrícula...">
+                </div>
+                <div class="form-group">
+                    <label>Correo Institucional:</label>
+                    <input type="email" id="perfilCorreo" placeholder="Ingresa tu correo institucional...">
+                </div>
+                <button class="btn-action" onclick="notificar('Datos guardados')">Guardar Cambios</button>
+            </div>
+        </section>
+        <section id="view-panel" class="view">
+            <h1>PANEL DE USUARIO</h1>
+            <div class="subtitle">RESUMEN ACADÉMICO</div>
+            <div class="module-box">
+                <div class="module-header">
+                    <h3>Estado General</h3>
+                    <button class="btn-volver" onclick="mostrarVista('inicio')">← Volver</button>
+                </div>
+                <div class="info-row">
+                    <span><strong>Promedio General:</strong></span>
+                    <input type="text" placeholder="Sin datos">
+                </div>
+                <div class="info-row">
+                    <span><strong>Semestre:</strong></span>
+                    <input type="text" placeholder="Sin datos">
+                </div>
+                <div class="info-row">
+                    <span><strong>Estatus:</strong></span>
+                    <input type="text" placeholder="Sin datos">
+                </div>
+                <div class="info-row">
+                    <span><strong>Trámites solicitados:</strong> <span id="contadorTramites">0</span></span>
+                    <button class="btn-action" onclick="mostrarVista('tramites')">Ver Trámites</button>
+                </div>
+            </div>
+        </section>
+        <section id="view-pagos" class="view">
+            <h1>PAGOS Y COLEGIATURAS</h1>
+            <div class="subtitle">ESTADO DE CUENTA</div>
+            <div class="module-box">
+                <div class="module-header">
+                    <h3>Registrar o Consultar Pago</h3>
+                    <button class="btn-volver" onclick="mostrarVista('inicio')">← Volver</button>
+                </div>
+                <div class="form-group">
+                    <label>Concepto de pago:</label>
+                    <input type="text" id="pagoConcepto" placeholder="Ej. Colegiatura, Credencial...">
+                </div>
+                <div class="form-group">
+                    <label>Monto:</label>
+                    <input type="text" id="pagoMonto" placeholder="$0.00">
+                </div>
+                <button class="btn-action" onclick="agregarPago()">Procesar Pago</button>
+                <div id="listaPagos" style="margin-top: 20px;"></div>
+            </div>
+        </section>
+        <section id="view-tramites" class="view">
+            <h1>TRÁMITES ESCOLARES</h1>
+            <div class="subtitle">SOLICITUDES EN LÍNEA</div>
+            <div class="module-box">
+                <div class="module-header">
+                    <h3>Nueva Solicitud</h3>
+                    <button class="btn-volver" onclick="mostrarVista('inicio')">← Volver</button>
+                </div>
+                <div class="form-group">
+                    <label>Selecciona el trámite:</label>
+                    <select id="tipoTramite">
+                        <option value="" disabled selected>Selecciona una opción...</option>
+                        <option>Constancia de Estudios</option>
+                        <option>Historial Académico</option>
+                        <option>Reposición de Credencial</option>
+                        <option>Carta de Buena Conducta</option>
+                    </select>
+                </div>
+                <button class="btn-action" onclick="solicitarTramite()">Enviar Solicitud</button>
+                <div id="listaSolicitudes" style="margin-top: 20px;"></div>
+            </div>
+        </section>
+        <section id="view-biblioteca" class="view">
+            <h1>BIBLIOTECA DIGITAL</h1>
+            <div class="subtitle">RECURSOS Y LIBROS</div>
+            <div class="module-box">
+                <div class="module-header">
+                    <h3>Buscar Recurso</h3>
+                    <button class="btn-volver" onclick="mostrarVista('inicio')">← Volver</button>
+                </div>
+                <div class="form-group">
+                    <label>Título o materia:</label>
+                    <input type="text" id="buscarLibro" placeholder="Escribe el título del libro...">
+                </div>
+                <button class="btn-action" onclick="buscarRecurso()">Buscar</button>
+                <div id="resultadoBiblioteca" style="margin-top: 20px;"></div>
+            </div>
+        </section>
+    </main>
+
+
+    <div class="toast" id="toast"></div>
+
+
+    <script>
+        let totalTramites = 0;
+
+
+        function mostrarVista(vista) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-nav'));
+
+
+            const target = document.getElementById('view-' + vista);
+            if (target) target.classList.add('active');
+
+
+            const navBtn = document.getElementById('btn-' + vista);
+            if (navBtn) navBtn.classList.add('active-nav');
+        }
+
+
+        function filtrarServicios() {
+            const input = document.getElementById('buscador').value.toLowerCase();
+            const tarjetas = document.querySelectorAll('.card');
+
+
+            tarjetas.forEach(tarjeta => {
+                const titulo = tarjeta.querySelector('.card-title').innerText.toLowerCase();
+                tarjeta.style.display = titulo.includes(input) ? 'flex' : 'none';
+            });
+        }
+        function agregarPago() {
+            const concepto = document.getElementById('pagoConcepto').value.trim();
+            const monto = document.getElementById('pagoMonto').value.trim();
+            if (!concepto || !monto) {
+                notificar('Completa los campos para pagar');
+                return;
+            }
+            const lista = document.getElementById('listaPagos');
+            const item = document.createElement('div');
+            item.className = 'info-row';
+            item.innerHTML = `<span>${concepto} — ${monto}</span><small style="color: #82b1ff;">Pagado</small>`;
+            lista.appendChild(item);
+
+
+            document.getElementById('pagoConcepto').value = '';
+            document.getElementById('pagoMonto').value = '';
+            notificar('Pago registrado');
+   }
+        function solicitarTramite() {
+            const select = document.getElementById('tipoTramite');
+            if (!select.value) {
+                notificar('Selecciona un trámite primero');
+                return;
+            }
+            const lista = document.getElementById('listaSolicitudes');
+            const item = document.createElement('div');
+            item.className = 'info-row';
+            item.innerHTML = `<span>${select.value}</span><small style="color: #f5b0f5;">Solicitado</small>`;
+            lista.appendChild(item);
+
+
+            totalTramites++;
+            document.getElementById('contadorTramites').textContent = totalTramites;
+            select.selectedIndex = 0;
+            notificar('Solicitud enviada');
+      }
+        function buscarRecurso() {
+            const query = document.getElementById('buscarLibro').value.trim();
+            if (!query) {
+                notificar('Escribe un título para buscar');
+                return;
+            }
+            const contenedor = document.getElementById('resultadoBiblioteca');
+            contenedor.innerHTML = `
+<div class="info-row">
+<span>${query}</span>
+<button class="btn-action" onclick="notificar('Descargando archivo...')">Descargar</button>
+</div>
+`;
+     }
+        function notificar(mensaje) {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensaje;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+    </script>
+
+
+</body>
+
+
+</html>

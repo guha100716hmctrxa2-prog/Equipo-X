@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Hub - Reportes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #242044;
+            min-height: 100vh;
+        }
+        .pagina {
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(145deg, rgba(148, 76, 219, 0.9), transparent 25%),
+                #242044;
+        }
+        /* ENCABEZADO */
+        header {
+            height: 122px;
+            margin: 0 4%;
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .logo {
+            width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+        .logo-x {
+            font-size: 65px;
+            font-weight: bold;
+            font-style: italic;
+            color: #e72b91;
+            text-shadow: 4px 3px #080512;
+        }
+        .logo-texto {
+            font-size: 20px;
+            line-height: 1.5;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex: 1;
+        }
+        nav a {
+            height: 46px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 17px;
+            background: linear-gradient(100deg, #7951ff, #efa0f5);
+            border-radius: 35px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            transform: scale(1.04);
+        }
+        .inicio {
+            width: 145px;
+        }
+        .panel {
+            width: min(510px, 70%);
+        }
+        .linea {
+            height: 2px;
+            background: #d15ee8;
+            margin: 0 4%;
+        }
+        /* CONTENIDO */
+        main {
+            width: 82%;
+            margin: 30px auto;
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 46px;
+            margin-bottom: 30px;
+        }
+        /* BUSCADOR */
+        .busqueda {
+            margin-bottom: 20px;
+        }
+        .busqueda input {
+            width: 100%;
+            padding: 13px;
+            background: #302a55;
+            border: 1px solid #9954ff;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+        .busqueda input::placeholder {
+            color: #cdb5e9;
+        }
+        /* TABLA */
+        .tabla {
+            width: 100%;
+            min-height: 500px;
+            border: 4px solid #080710;
+            background: rgba(36, 32, 68, 0.75);
+        }
+        .reporte {
+            min-height: 105px;
+            display: flex;
+            border-bottom: 2px solid #914cff;
+        }
+        .reporte:last-child {
+            border-bottom: none;
+        }
+        .icono {
+            width: 140px;
+            min-width: 140px;
+            border-right: 3px solid #9250ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icono svg {
+            width: 65px;
+            height: 65px;
+            stroke: #ed9bfa;
+            stroke-width: 2;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .informacion {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 15px 25px;
+            gap: 8px;
+            color: #9954ff;
+            flex: 1;
+            min-width: 0;
+        }
+        .informacion h3 {
+            font-size: 17px;
+            font-weight: normal;
+            color: #ed9bfa;
+        }
+        .informacion p {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+        .informacion small {
+            color: #c8a8ed;
+            font-size: 12px;
+        }
+        .detalle {
+            color: white;
+            background: #302a55;
+            padding: 12px;
+            border-radius: 7px;
+            margin-top: 5px;
+        }
+        .sin-resultados {
+            display: none;
+            text-align: center;
+            color: #ed9bfa;
+            padding: 20px;
+        }
+        /* DECORACION */
+        .circulo {
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: linear-gradient(130deg, #5140bd, #3445ed);
+            right: -210px;
+            bottom: -190px;
+        }
+        /* CELULARES */
+        @media (max-width: 750px) {
+            header {
+                height: auto;
+                padding: 20px 0;
+                flex-direction: column;
+                gap: 20px;
+            }
+            .logo {
+                width: 100%;
+                justify-content: center;
+            }
+            nav {
+                width: 100%;
+                flex-direction: column;
+                gap: 12px;
+            }
+            nav a {
+                width: 100%;
+            }
+            main {
+                width: 94%;
+                margin-top: 30px;
+            }
+            h1 {
+                font-size: 30px;
+            }
+            .tabla {
+                min-height: 400px;
+            }
+            .icono {
+                width: 80px;
+                min-width: 80px;
+            }
+            .icono svg {
+                width: 48px;
+                height: 48px;
+            }
+            .informacion {
+                padding: 12px;
+            }
+            .informacion h3 {
+                font-size: 14px;
+            }
+            .informacion p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="pagina">
+    <header>
+        <a href="index.html" class="logo">
+            <span class="logo-x">X</span>
+            <span class="logo-texto">
+                <strong>School</strong><br>
+                <span>Hub</span>
+            </span>
+        </a>
+        <nav>
+            <a href="index.html" class="inicio">Inicio</a>
+            <a href="panel.html" class="panel">Panel de usuario</a>
+        </nav>
+    </header>
+    <div class="linea"></div>
+    <main>
+        <h1>Reportes registrados</h1>
+        <div class="busqueda">
+            <input
+                type="text"
+                id="buscar"
+                placeholder="Buscar reporte por título o descripción..."
+            >
+        </div>
+        <section class="tabla" id="listaReportes"></section>
+        <p class="sin-resultados" id="sinResultados">
+            No se encontraron reportes.
+        </p>
+    </main>
+    <div class="circulo"></div>
+</div>
+<script>
+    // Obtener los reportes guardados
+    let reportes = JSON.parse(localStorage.getItem("reportes")) || [];
+    const lista = document.getElementById("listaReportes");
+    const buscar = document.getElementById("buscar");
+    // Mostrar reportes
+    function mostrarReportes(datos) {
+        lista.innerHTML = "";
+        document.getElementById("sinResultados").style.display =
+            datos.length === 0 && reportes.length > 0 ? "block" : "none";
+        datos.forEach(function(reporte) {
+            let fila = document.createElement("div");
+            fila.className = "reporte";
+            fila.innerHTML = `
+                <div class="icono">
+                    <svg viewBox="0 0 70 70">
+                        <path d="M18 10h24l12 12v38H18z"></path>
+                        <path d="M42 10v13h12"></path>
+                        <path d="M27 34h18"></path>
+                        <path d="M27 43h18"></path>
+                        <path d="M27 52h12"></path>
+                    </svg>
+                </div>
+                <div class="informacion">
+                    <h3></h3>
+                    <p></p>
+                    <small></small>
+                    <div class="detalle"></div>
+                </div>
+            `;
+            fila.querySelector("h3").textContent =
+                reporte.titulo || "Reporte sin título";
+            fila.querySelector("p").textContent =
+                "Reportado por: " + (reporte.nombre || "No especificado");
+            fila.querySelector("small").textContent =
+                "Fecha: " + (reporte.fecha || "No especificada");
+            fila.querySelector(".detalle").textContent =
+                reporte.descripcion || "Sin descripción";
+            lista.appendChild(fila);
+        });
+    }
+    // Buscar reportes
+    buscar.addEventListener("input", function() {
+        let texto = buscar.value.toLowerCase();
+        let resultado = reportes.filter(function(reporte) {
+            return (
+                (reporte.titulo || "").toLowerCase().includes(texto) ||
+                (reporte.descripcion || "").toLowerCase().includes(texto) ||
+                (reporte.nombre || "").toLowerCase().includes(texto)
+            );
+        });
+        mostrarReportes(resultado);
+    });
+    mostrarReportes(reportes);
+</script>
+</body>
+</html>

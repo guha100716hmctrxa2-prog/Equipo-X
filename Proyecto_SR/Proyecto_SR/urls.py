@@ -20,14 +20,15 @@ from Equipo_X import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('Panel_Principal_U/', views.Panel_Principal_U, name='Panel_Principal_U'),
-    path('Panel_Principal_P/', views.Panel_Principal_P, name='Panel_Principal_P'),
     path('Inicio_Sesion/', views.Iniciar_Sesion, name='login'),
     path('', views.Inicio, name='inicio'),
+    path('Panel_Principal_U/', views.Panel_Principal_U, name='Panel_Principal_U'),
+    path('Panel_Principal_P/', views.Panel_Principal_P, name='Panel_Principal_P'),
     path('Perfil/', views.Perfil, name='perfil'),
     path('Registro/', views.Registro, name='registro'),
-    path('Consultar_Registrar/', views.Consultar_Registrar, name='consultar_registrar'),
+    path('Reportar_Consulta/', views.Reportar_Consulta, name='reportar_consulta'),
     path('Reportes/', views.Reportes, name='reportes'),
+    path('Reportes_A/', views.Reportes_A, name='reportes_a'),
     path('Servicios/', views.Servicios, name='servicios'),
     path('Sugerencias/', views.Sugerencias, name='sugerencias'),
     path('Usuarios/', views.Usuarios, name='usuarios'),

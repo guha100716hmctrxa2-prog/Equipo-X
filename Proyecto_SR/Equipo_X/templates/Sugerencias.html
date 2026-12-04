@@ -1,1 +1,592 @@
- 
+ #Ricardo
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0b0e26 0%, #1a2159 45%, #3743b5 100%);
+            color: #ffffff;
+    }
+        .sidebar {
+            width: 260px;
+            background-color: #2f389c;
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.25);
+     }
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            padding: 8px 10px;
+            border-radius: 10px;
+            transition: transform 0.2s, background-color 0.2s, color 0.2s;
+        }
+        .nav-btn:hover {
+            transform: translateX(6px);
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+        .nav-btn.active {
+            color: #82b1ff;
+            background-color: rgba(11, 14, 38, 0.45);
+     }
+        .nav-btn i {
+            font-size: 24px;
+            width: 30px;
+            text-align: center;
+            color: #0b0e26;
+            transition: color 0.2s;
+        }
+        .nav-btn.active i {
+            color: #82b1ff;
+     }
+        .btn-regresar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            gap: 6px;
+            margin-top: 40px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-regresar:hover {
+            transform: scale(1.05);
+        }
+        .btn-regresar i {
+            font-size: 46px;
+            color: #0b0e26;
+     }
+        .main-content {
+            flex: 1;
+            padding: 45px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .view-section {
+            display: none;
+            width: 100%;
+            max-width: 980px;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.25s ease;
+        }
+        .view-section.active {
+            display: flex;
+     }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .header-title {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 35px;
+            width: 100%;
+        }
+        .card {
+            background-color: #161b47;
+            border-radius: 34px;
+            padding: 32px 35px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .card h3 {
+            font-size: 20px;
+            color: #82b1ff;
+            margin-bottom: 4px;
+         }
+        .field-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+         }
+        .field-row label {
+            font-size: 18px;
+            font-weight: 500;
+            min-width: 115px;
+         }
+        .field-row input,
+        .field-row select {
+            flex: 1;
+            height: 36px;
+            border: none;
+            border-radius: 8px;
+            padding: 0 14px;
+            font-size: 15px;
+            color: #ffffff;
+            background: linear-gradient(90deg, #4b61d1 0%, #6d85f2 100%);
+            outline: none;
+        }
+        .field-row input:focus,
+        .field-row select:focus {
+            box-shadow: 0 0 0 2px #9eb2ff;
+     }
+        .field-row input::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .field-row select option {
+            background-color: #161b47;
+            color: #ffffff;
+     }
+        .action-btn {
+            align-self: flex-end;
+            background: linear-gradient(90deg, #4b61d1 0%, #6d85f2 100%);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: opacity 0.2s;
+        }
+        .action-btn:hover {
+            opacity: 0.85;
+    }
+        .stat-number {
+            font-size: 38px;
+            font-weight: 700;
+            color: #82b1ff;
+        }
+        .list-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .list-item {
+            background-color: rgba(11, 14, 38, 0.55);
+            padding: 14px 20px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            background-color: #4b61d1;
+        }
+        .badge.warn {
+            background-color: #c94a4a;
+     }
+        .empty-msg {
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 15px;
+            font-style: italic;
+     }
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #2f389c;
+            color: #fff;
+            padding: 14px 24px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border-left: 5px solid #82b1ff;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+    }
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <ul class="nav-menu">
+            <li>
+                <button class="nav-btn" data-target="estadisticas">
+                    <i class="fa-solid fa-chart-column"></i> ESTADISTICAS
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="usuarios">
+                    <i class="fa-solid fa-circle-user"></i> USUARIOS
+                </button>
+            </li>
+         <li>
+                <button class="nav-btn" onclick="window.location.href='servicios.html'">
+                    <i class="fa-solid fa-building"></i> SERVICIOS
+                </button>
+         </li>
+            <li>
+                <button class="nav-btn" data-target="problemas">
+                    <i class="fa-solid fa-triangle-exclamation"></i> PROBLEMAS
+                </button>
+            </li>
+            <li>
+                <button class="nav-btn" data-target="ubicaciones">
+                    <i class="fa-solid fa-location-dot"></i> UBICACIONES
+                </button>
+            </li>
+            <li>
+             <button class="nav-btn active" data-target="sugerencias">
+                    <i class="fa-regular fa-comment-dots"></i> SUGERENCIAS
+                </button>
+            </li>
+        </ul>
+        <button class="btn-regresar" id="btnRegresar">
+            <i class="fa-solid fa-arrow-turn-up fa-rotate-270"></i>
+            <span>REGRESAR</span>
+        </button>
+    </aside>
+    <main class="main-content">
+        <section id="sugerencias" class="view-section active">
+            <h1 class="header-title">BUZON DE SUGERENCIAS</h1>
+            <div class="cards-grid">
+                <div class="card">
+                  <div class="field-row"><label>Título:</label><input type="text" placeholder="Escribe el título...">
+                  </div>
+                    <div class="field-row"><label>Descripcion:</label><input type="text"
+                            placeholder="Escribe la descripción..."></div>
+                    <div class="field-row"><label>Usuario:</label><input type="text" placeholder="Nombre de usuario">
+                    </div>
+                   <div class="field-row"><label>Fecha:</label><input type="date"></div>
+                  <button class="action-btn" onclick="guardarSugerencia(this)">Guardar</button>
+                </div>
+                <div class="card">
+                    <div class="field-row"><label>Título:</label><input type="text" placeholder="Escribe el título...">
+                    </div>
+                    <div class="field-row"><label>Descripcion:</label><input type="text"
+                            placeholder="Escribe la descripción..."></div>
+                    <div class="field-row"><label>Usuario:</label><input type="text" placeholder="Nombre de usuario">
+                    </div>
+                    <div class="field-row"><label>Fecha:</label><input type="date"></div>
+                    <button class="action-btn" onclick="guardarSugerencia(this)">Guardar</button>
+                </div>
+                <div class="card">
+                    <div class="field-row"><label>Título:</label><input type="text" placeholder="Escribe el título...">
+                    </div>
+                    <div class="field-row"><label>Descripcion:</label><input type="text"
+                            placeholder="Escribe la descripción..."></div>
+                    <div class="field-row"><label>Usuario:</label><input type="text" placeholder="Nombre de usuario">
+                    </div>
+                    <div class="field-row"><label>Fecha:</label><input type="date"></div>
+                    <button class="action-btn" onclick="guardarSugerencia(this)">Guardar</button>
+                </div>
+             <div class="card">
+                    <div class="field-row"><label>Título:</label><input type="text" placeholder="Escribe el título...">
+                    </div>
+                    <div class="field-row"><label>Descripcion:</label><input type="text"
+                            placeholder="Escribe la descripción..."></div>
+                    <div class="field-row"><label>Usuario:</label><input type="text" placeholder="Nombre de usuario">
+                    </div>
+                    <div class="field-row"><label>Fecha:</label><input type="date"></div>
+                    <button class="action-btn" onclick="guardarSugerencia(this)">Guardar</button>
+             </div>
+            </div>
+        </section>
+      <section id="estadisticas" class="view-section">
+            <h1 class="header-title">ESTADÍSTICAS</h1>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Sugerencias Guardadas</h3>
+                    <div class="stat-number" id="statSugerencias">0</div>
+                </div>
+                <div class="card">
+                    <h3>Usuarios Registrados</h3>
+                    <div class="stat-number" id="statUsuarios">0</div>
+                </div>
+                <div class="card">
+                    <h3>Servicios Activos</h3>
+                    <div class="stat-number" id="statServicios">0</div>
+                </div>
+                <div class="card">
+                    <h3>Problemas Reportados</h3>
+                    <div class="stat-number" id="statProblemas">0</div>
+                </div>
+            </div>
+ </section>
+        <section id="usuarios" class="view-section">
+            <h1 class="header-title">USUARIOS</h1>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Registrar Usuario</h3>
+                    <div class="field-row"><label>Nombre:</label><input type="text" id="usrNombre"
+                            placeholder="Nombre completo..."></div>
+                    <div class="field-row"><label>Correo:</label><input type="email" id="usrCorreo"
+                            placeholder="correo@ejemplo.com"></div>
+                    <div class="field-row"><label>Rol:</label>
+                        <select id="usrRol">
+                            <option>Estudiante</option>
+                            <option>Administrador</option>
+                            <option>Maestro</option>
+                        </select>
+                    </div>
+                 <button class="action-btn" onclick="agregarUsuario()">Agregar</button>
+                </div>
+                <div class="card">
+                    <h3>Lista de Usuarios</h3>
+                    <div class="list-container" id="listaUsuarios">
+                        <span class="empty-msg">Sin usuarios registrados</span>
+                    </div>
+                </div>
+            </div>
+     </section>
+        <section id="servicios" class="view-section">
+            <h1 class="header-title">SERVICIOS</h1>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Nuevo Servicio</h3>
+                    <div class="field-row"><label>Servicio:</label><input type="text" id="srvNombre"
+                            placeholder="Nombre del servicio..."></div>
+                    <div class="field-row"><label>Detalle:</label><input type="text" id="srvDesc"
+                            placeholder="Descripción breve..."></div>
+                    <button class="action-btn" onclick="agregarServicio()">Guardar Servicio</button>
+                </div>
+             <div class="card">
+                    <h3>Servicios Disponibles</h3>
+                    <div class="list-container" id="listaServicios">
+                        <span class="empty-msg">Sin servicios agregados</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    <section id="problemas" class="view-section">
+            <h1 class="header-title">PROBLEMAS</h1>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Reportar Problema</h3>
+                    <div class="field-row"><label>Asunto:</label><input type="text" id="probAsunto"
+                            placeholder="Describe el problema..."></div>
+                    <div class="field-row"><label>Prioridad:</label>
+                        <select id="probPrio">
+                            <option value="" disabled selected>Selecciona prioridad...</option>
+                            <option>Alta</option>
+                            <option>Media</option>
+                            <option>Baja</option>
+                        </select>
+                    </div>
+                    <button class="action-btn" onclick="agregarProblema()">Reportar</button>
+                </div>
+                <div class="card">
+                    <h3>Reportes Activos</h3>
+                    <div class="list-container" id="listaProblemas">
+                        <span class="empty-msg">Sin problemas reportados</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+     <section id="ubicaciones" class="view-section">
+            <h1 class="header-title">UBICACIONES</h1>
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Nueva Ubicación</h3>
+                    <div class="field-row"><label>Lugar:</label><input type="text" id="ubiNombre"
+                            placeholder="Nombre de sucursal o sede..."></div>
+                    <div class="field-row"><label>Dirección:</label><input type="text" id="ubiDir"
+                            placeholder="Calle, número, ciudad..."></div>
+                    <button class="action-btn" onclick="agregarUbicacion()">Agregar</button>
+                </div>
+                <div class="card">
+                    <h3>Ubicaciones Registradas</h3>
+                    <div class="list-container" id="listaUbicaciones">
+                        <span class="empty-msg">Sin ubicaciones registradas</span>
+                    </div>
+                </div>
+            </div>
+     </section>
+    </main>
+    <div class="toast" id="toast"></div>
+ <script>
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const sections = document.querySelectorAll('.view-section');
+        const btnRegresar = document.getElementById('btnRegresar');
+        const historialVistas = ['sugerencias'];
+        let contSugerencias = 0;
+        let contUsuarios = 0;
+        let contServicios = 0;
+        let contProblemas = 0;
+        function cambiarVista(targetId, guardarHistorial = true) {
+            sections.forEach(sec => sec.classList.remove('active'));
+            navButtons.forEach(btn => btn.classList.remove('active'));
+            const targetSection = document.getElementById(targetId);
+            const targetBtn = document.querySelector(`.nav-btn[data-target="${targetId}"]`);
+            if (targetSection && targetBtn) {
+                targetSection.classList.add('active');
+                targetBtn.classList.add('active');
+                if (guardarHistorial && historialVistas[historialVistas.length - 1] !== targetId) {
+                    historialVistas.push(targetId);
+                }
+            }
+    }
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                cambiarVista(btn.getAttribute('data-target'));
+            });
+        });
+        btnRegresar.addEventListener('click', () => {
+            if (historialVistas.length > 1) {
+                historialVistas.pop();
+                const vistaAnterior = historialVistas[historialVistas.length - 1];
+                cambiarVista(vistaAnterior, false);
+                notificar(`Regresaste a ${vistaAnterior.toUpperCase()}`);
+            } else {
+                notificar('Ya estás en la vista inicial');
+            }
+     });
+        function guardarSugerencia(btn) {
+            const card = btn.closest('.card');
+            const inputs = card.querySelectorAll('input');
+            const lleno = Array.from(inputs).some(inp => inp.value.trim() !== '');
+            if (!lleno) {
+                notificar('Llena al menos un campo para guardar');
+                return;
+            }
+            if (!card.dataset.guardada) {
+                card.dataset.guardada = 'true';
+                contSugerencias++;
+                document.getElementById('statSugerencias').textContent = contSugerencias;
+            }
+            notificar('Sugerencia guardada');
+     }
+        function agregarUsuario() {
+            const nombre = document.getElementById('usrNombre').value.trim();
+            const correo = document.getElementById('usrCorreo').value.trim();
+            const rol = document.getElementById('usrRol').value;
+            if (!nombre || !correo || !rol) {
+                notificar('Completa todos los campos');
+                return;
+            }
+            const lista = document.getElementById('listaUsuarios');
+            const empty = lista.querySelector('.empty-msg');
+            if (empty) empty.remove();
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            item.innerHTML = `<div><strong>${nombre}</strong><br><small>${correo}</small></div><span class="badge">${rol}</span>`;
+            lista.appendChild(item);
+            document.getElementById('usrNombre').value = '';
+            document.getElementById('usrCorreo').value = '';
+            document.getElementById('usrRol').selectedIndex = 0;
+            contUsuarios++;
+            document.getElementById('statUsuarios').textContent = contUsuarios;
+            notificar('Usuario registrado');
+     }
+        function agregarServicio() {
+            const nombre = document.getElementById('srvNombre').value.trim();
+            const desc = document.getElementById('srvDesc').value.trim();
+            if (!nombre) {
+                notificar('Escribe el nombre del servicio');
+                return;
+            }
+            const lista = document.getElementById('listaServicios');
+            const empty = lista.querySelector('.empty-msg');
+            if (empty) empty.remove();
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            item.innerHTML = `<div><strong>${nombre}</strong>${desc ? `<br><small>${desc}</small>` : ''}</div><span class="badge">Activo</span>`;
+            lista.appendChild(item);
+            document.getElementById('srvNombre').value = '';
+            document.getElementById('srvDesc').value = '';
+            contServicios++;
+            document.getElementById('statServicios').textContent = contServicios;
+            notificar('Servicio agregado');
+     }
+        function agregarProblema() {
+            const asunto = document.getElementById('probAsunto').value.trim();
+            const prio = document.getElementById('probPrio').value;
+            if (!asunto || !prio) {
+                notificar('Completa el asunto y la prioridad');
+                return;
+         }
+            const lista = document.getElementById('listaProblemas');
+            const empty = lista.querySelector('.empty-msg');
+            if (empty) empty.remove();
+            const badgeClass = prio === 'Alta' ? 'badge warn' : 'badge';
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            item.innerHTML = `<span>${asunto}</span><span class="${badgeClass}">${prio}</span>`;
+            lista.appendChild(item);
+            document.getElementById('probAsunto').value = '';
+            document.getElementById('probPrio').selectedIndex = 0;
+            contProblemas++;
+            document.getElementById('statProblemas').textContent = contProblemas;
+            notificar('Problema reportado');
+   }
+        function agregarUbicacion() {
+            const nombre = document.getElementById('ubiNombre').value.trim();
+            const dir = document.getElementById('ubiDir').value.trim();
+            if (!nombre || !dir) {
+                notificar('Completa lugar y dirección');
+                return;
+            }
+            const lista = document.getElementById('listaUbicaciones');
+            const empty = lista.querySelector('.empty-msg');
+            if (empty) empty.remove();
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            item.innerHTML = `<div><strong>${nombre}</strong><br><small>${dir}</small></div>`;
+            lista.appendChild(item);
+            document.getElementById('ubiNombre').value = '';
+            document.getElementById('ubiDir').value = '';
+            notificar('Ubicación agregada');
+        }
+        function notificar(mensaje) {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensaje;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+     }
+    </script>
+</body>
+</html>

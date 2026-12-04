@@ -8,274 +8,437 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
+        :root {
+            --bg-main: #17153b;
+            --bg-panel: #2b2d5b;
+            --bg-card: #323466;
+            --btn-purple: #4f4cc0;
+            --btn-green: #00b85c;
+            --btn-cyan: #72c4d8;
+            --btn-orange: #e68a00;
+            --text-muted-soft: #c4c6e7;
+        }
+
         body {
-            background-color: #1e1b4b;
+            background-color: var(--bg-main);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: white;
-            padding: 20px;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px 28px;
         }
 
-
-        
-        .panel-lateral {
-            background-color: #2a2b5e;
-            border-radius: 30px;
-            padding: 30px 20px;
-            min-height: 85vh;
-            position: relative;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        /* Barra superior: Logo a la izquierda y Usuario + Foto a la derecha */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 0 6px;
         }
 
-
-        .panel-lateral .nav-link {
-            color: white;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
-            padding: 10px 20px;
-            border-radius: 25px;
+        .brand-box {
             display: flex;
             align-items: center;
-            gap: 15px;
-            transition: all 0.3s;
+            gap: 12px;
             text-decoration: none;
+            color: #ffffff;
         }
 
-
-        .panel-lateral .nav-link:hover, .panel-lateral .nav-link.active {
-            background-color: #5a5db8;
+        .brand-box img {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            border-radius: 10px;
         }
 
+        .brand-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: 0.5px;
+        }
 
-        .panel-lateral .nav-link i {
-            background-color: #4a4b8f;
-            padding: 8px;
+        .brand-title span {
+            display: block;
+            font-weight: 500;
+            font-size: 1.15rem;
+            padding-left: 14px;
+        }
+
+        .user-pill-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-img,
+        .avatar-fallback {
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
-            font-size: 1.2rem;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.25);
         }
 
-
-        .usuario-bottom {
-            position: absolute;
-            bottom: 30px;
-            left: 30px;
-            font-weight: bold;
-            font-size: 1.2rem;
-            letter-spacing: 1px;
+        .avatar-fallback {
+            background-color: #6c6e78;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
         }
 
+        .user-badge-btn {
+            background-color: var(--btn-purple);
+            color: #ffffff;
+            border-radius: 22px;
+            padding: 7px 34px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
 
-    
-        .banner-debienvenida {
-            background: linear-gradient(135deg, #3b3b98 0%, #b06ab3 100%);
-            border-radius: 25px;
-            padding: 40px;
-            color: white;
+        .user-badge-btn:hover {
+            background-color: #5e5bd1;
+            color: #ffffff;
+        }
+
+        /* Panel lateral izquierdo */
+        .sidebar-panel {
+            background-color: var(--bg-panel);
+            border-radius: 28px;
+            padding: 28px 18px;
+            min-height: 540px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+        }
+
+        .sidebar-panel .nav-link {
+            background-color: var(--btn-purple);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+            padding: 10px 18px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-decoration: none;
+            border: none;
+            box-shadow: none;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .sidebar-panel .nav-link:last-child {
+            margin-bottom: 0;
+        }
+
+        .sidebar-panel .nav-link:hover,
+        .sidebar-panel .nav-link.active {
+            background-color: #5e5bd1;
+            color: #ffffff;
+        }
+
+        .sidebar-panel .nav-link i {
+            font-size: 1.35rem;
+            line-height: 1;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        /* Banner de bienvenida */
+        .welcome-banner {
+            background: linear-gradient(90deg, #2d46a8 0%, #7b58c7 58%, #b368cf 100%);
+            border-radius: 26px;
+            padding: 32px 38px;
+            color: #ffffff;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-        }
-
-
-        .banner-debienvenida h2 {
-            font-size: 2.2rem;
-            font-weight: 400;
-            margin-bottom: 10px;
-        }
-
-
-        .laptop-icon {
-            position: absolute;
-            right: 50px;
-            bottom: -10px;
-            font-size: 9rem;
-            color: #1e1b4b;
-            opacity: 0.8;
-        }
-        .tarjeta-panel {
-            background-color: #333467;
-            border-radius: 25px;
-            padding: 25px;
-            color: white;
-            height: 100%;
+            min-height: 175px;
             display: flex;
-            flex-direction: column;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            align-items: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
         }
 
-
-        .tarjeta-panel .icon {
-            font-size: 3.5rem;
-            margin-bottom: 15px;
-        }
-
-
-        .tarjeta-panel h4 {
-            font-size: 1.4rem;
-            font-weight: 400;
-            margin-bottom: 5px;
-        }
-
-
-        .tarjeta-panel .number {
-            font-size: 2rem;
-            font-weight: 300;
-            margin-bottom: 5px;
-        }
-
-
-        .tarjeta-panel p {
-            color: #b0b0d0;
-            font-size: 1rem;
-            margin-bottom: 20px;
-        }
-
-
-    
-        .btn-custom {
-            border-radius: 20px;
-            padding: 10px 20px;
-            font-size: 1.1rem;
+        .welcome-banner h2 {
+            font-size: 2.1rem;
             font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .welcome-banner p {
+            font-size: 1.02rem;
+            color: #f3efff;
+            margin-bottom: 0;
+            line-height: 1.4;
+        }
+
+        .laptop-outline {
+            position: absolute;
+            right: 42px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 8.5rem;
+            color: #1c193b;
+            opacity: 0.85;
+            pointer-events: none;
+        }
+
+        /* Tarjetas del panel */
+        .dashboard-card {
+            background-color: var(--bg-card);
+            border-radius: 26px;
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            height: 100%;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon-wrap {
+            flex-shrink: 0;
+            width: 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-icon-wrap i {
+            font-size: 4.6rem;
+            line-height: 1;
+        }
+
+        .card-content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .card-content h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+
+        .card-number {
+            font-size: 1.75rem;
+            font-weight: 600;
+            line-height: 1.15;
+            margin-bottom: 2px;
+            color: #ffffff;
+        }
+
+        .card-desc {
+            color: var(--text-muted-soft);
+            font-size: 0.98rem;
+            margin-bottom: 14px;
+            line-height: 1.3;
+        }
+
+        .btn-action {
+            width: 100%;
+            border-radius: 22px;
+            padding: 9px 22px;
+            font-size: 1.05rem;
+            font-weight: 600;
             display: flex;
             justify-content: space-between;
             align-items: center;
             text-decoration: none;
-            color: white;
             border: none;
-            margin-top: auto;
+            transition: filter 0.2s ease, transform 0.15s ease;
         }
 
-
-        .btn {
-            color: white;
-            opacity: 0.9;
+        .btn-action:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
         }
 
+        .btn-purple-action {
+            background-color: var(--btn-purple);
+            color: #ffffff;
+        }
 
-        .btn-purple { background-color: #6c63ff; }
-        .btn-green { background-color: #00d26a; }
-        .btn-cyan { background-color: #73c6d9; color: #1e1b4b;}
-        .btn-orange { background-color: #ff9900; }
+        .btn-green-action {
+            background-color: var(--btn-green);
+            color: #ffffff;
+        }
+
+        .btn-cyan-action {
+            background-color: var(--btn-cyan);
+            color: #17153b;
+        }
+
+        .btn-orange-action {
+            background-color: var(--btn-orange);
+            color: #ffffff;
+        }
+
+        @media (max-width: 767.98px) {
+            body {
+                padding: 14px;
+            }
+
+            .sidebar-panel {
+                min-height: auto;
+                margin-bottom: 16px;
+            }
+
+            .laptop-outline {
+                font-size: 5rem;
+                right: 18px;
+                opacity: 0.35;
+            }
+
+            .dashboard-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+        }
     </style>
 </head>
 <body>
 
+    <div class="container-fluid px-0">
+        <!-- Encabezado superior -->
+        <header class="top-header">
+            <a href="{% url 'Panel_Principal_U' %}" class="brand-box">
+                <img src="{% static 'imagenes/Equipo_x_imagen.png' %}" alt="Logo Equipo X">
+                <div class="brand-title">
+                    SCHOOL
+                    <span>Hub</span>
+                </div>
+            </a>
 
-    <div class="container-fluid">
-        <div class="row">
+            <div class="user-pill-box">
+                {% if user.is_authenticated and user.perfil.foto %}
+                    <img src="{{ user.perfil.foto.url }}" alt="Foto de perfil de {{ user.username }}" class="avatar-img">
+                {% elif user.is_authenticated and user.foto %}
+                    <img src="{{ user.foto.url }}" alt="Foto de perfil de {{ user.username }}" class="avatar-img">
+                {% else %}
+                    <span class="avatar-fallback">
+                        <i class="bi bi-person-fill"></i>
+                    </span>
+                {% endif %}
 
+                <a href="{% url 'perfil' %}" class="user-badge-btn">
+                    {{ user.username|capfirst|default:"Usuario" }}
+                </a>
+            </div>
+        </header>
 
-            <div class="col-md-3 mb-4">
+        <div class="row g-4 align-items-start">
+            <!-- Menú lateral -->
+            <aside class="col-lg-3 col-md-4">
                 <div class="sidebar-panel">
-                 
-                    <div class="d-flex align-items-center mb-5 px-2">
-                        <i class="bi bi-x-diamond-fill me-2" style="font-size: 2rem; color: #ff007f;"></i>
-                        <h4 class="mb-0">SCHOOL<br>Hub</h4>
-                    </div>
-
-
-                    
-                    <nav class="nav flex-column">
-                        
-                        <a class="nav-link active" href="Informacion.html">
-                            <i class="bi bi-house-door"></i> Inicio
+                    <nav class="nav flex-column" aria-label="Navegación principal">
+                        <a class="nav-link active" href="{% url 'Panel_Principal_U' %}">
+                            <i class="bi bi-house-door"></i>
+                            <span>Inicio</span>
                         </a>
-                        <a class="nav-link" href="Historial.html">
-                            <i class="bi bi-person"></i> Historial
+                        <a class="nav-link" href="{% url 'reportar_consulta' %}">
+
+                            <i class="bi bi-person"></i>
+                            <span>Historial</span>
                         </a>
-                        <a class="nav-link" href="Perfil.html">
-                            <i class="bi bi-file-earmark-text"></i> Perfil
+                        <a class="nav-link" href="{% url 'perfil' %}">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Perfil</span>
                         </a>
                     </nav>
-                  
-                    <div class="usuario-bottom">
-                        {{ user.username|capfirst|default:"Usuario" }}
                 </div>
-            </div>
+            </aside>
 
+            <!-- Contenido principal -->
+            <main class="col-lg-9 col-md-8">
+                <!-- Banner de bienvenida -->
+                <section class="welcome-banner mb-4">
+                    <div>
+                        <h2>¡Bienvenido, {{ user.username|capfirst|default:"Usuario" }}!</h2>
+                        <p>Aquí puedes gestionar tus reportes y acceder a<br>las diferentes opciones del sistema.</p>
+                    </div>
+                    <i class="bi bi-laptop laptop-outline" aria-hidden="true"></i>
+                </section>
 
-    
-            <div class="col-md-9">
-                
-                <div class="d-flex justify-content-end align-items-center mb-4">
-                    <i class="bi bi-person-circle text-white me-2" style="font-size: 1.8rem;"></i>
-                    <a href="#" class="btn text-white" style="background-color: #5a5db8; border-radius: 20px; padding: 5px 30px;">
-                        {{ user.username|capfirst|default:"Usuario" }}
-                    </a>
-                </div>
-
-
-                <div class="welcome-banner mb-4">
-                    <h2>¡Bienvenido, {{ user.username|capfirst|default:"Usuario" }}!</h2>
-                    <p class="mb-0">Aquí puedes gestionar tus reportes y acceder a<br>las diferentes opciones del sistema.</p>
-                    <i class="bi bi-laptop laptop-icon"></i>
-                </div>
-
-
-              
+                <!-- Fila 1: Reportes y Sugerencias -->
                 <div class="row g-4 mb-4">
-                   
-                    <div class="col-md-6">
+                    <div class="col-xl-6">
                         <div class="dashboard-card">
-                            <i class="bi bi-file-earmark-text text-purple icon" style="color: #d983ff;"></i>
-                            <h4>Mis reportes</h4>
-                            <div class="number">{{ mis_reportes|default:"0" }}</div>
-                            <p>Reportes generados</p>
-                            
-                            <a href="{% url 'reportes' %}" class="btn-custom btn-purple">
-                                Gestionar reportes <i class="bi bi-arrow-right"></i>
-                            </a>
+                            <div class="card-icon-wrap">
+                                <i class="bi bi-file-earmark-text" style="color: #d56cf0;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Mis reportes</h4>
+                                <div class="card-number">{{ mis_reportes|default:"0" }}</div>
+                                <p class="card-desc">Reportes generados</p>
+                                <a href="{% url 'reportes' %}" class="btn-action btn-purple-action">
+                                    <span>Gestionar reportes</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-
-                    <div class="col-md-6">
+                    <div class="col-xl-6">
                         <div class="dashboard-card">
-                            <i class="bi bi-check-circle text-success icon"></i>
-                            <h4>Mis sugerencias</h4>
-                            <div class="number">{{ mis_sugerencias|default:"0" }}</div>
-                            <p>Sugerencias enviadas</p>
-                         
-                            <a href="{% url 'sugerencias' %}" class="btn-custom btn-green">
-                                Añadir sugerencia <i class="bi bi-arrow-right"></i>
-                            </a>
+                            <div class="card-icon-wrap">
+                                <i class="bi bi-check-circle" style="color: #00b85c;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Mis sugerencias</h4>
+                                <div class="card-number">{{ mis_sugerencias|default:"0" }}</div>
+                                <p class="card-desc">Sugerencia enviadas</p>
+                                <a href="{% url 'sugerencias' %}" class="btn-action btn-green-action">
+                                    <span>Añadir sugerencia</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-
+                <!-- Fila 2: Catálogo y Ubicación -->
                 <div class="row g-4">
-                   
-                    <div class="col-md-6">
+                    <div class="col-xl-6">
                         <div class="dashboard-card">
-                            <i class="bi bi-geo-alt icon" style="color: #73c6d9;"></i>
-                            <h4>Catálogo de servicios</h4>
-                            <p class="mt-2">Explora todos los servicios<br>disponibles</p>
-                            <a href="#" class="btn-custom btn-cyan">
-                                Ver catálogo <i class="bi bi-arrow-right"></i>
-                            </a>
+                            <div class="card-icon-wrap">
+                                <i class="bi bi-geo-alt-fill" style="color: #72c4d8;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Catalogo de servicios</h4>
+                                <p class="card-desc mt-1">Explora todos los servicios<br>disponibles</p>
+                                <a href="{% url 'servicios' %}" class="btn-action btn-cyan-action">
+                                    <span>Ver catalogo</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
-
-                    
-                    <div class="col-md-6">
+                    <div class="col-xl-6">
                         <div class="dashboard-card">
-                            <i class="bi bi-gear icon" style="color: #ff7b00;"></i>
-                            <h4>Configuración perfil</h4>
-                            <p class="mt-2">Actualiza tu información<br>y preferencias</p>
-                            <a href="#" class="btn-custom btn-orange">
-                                Configurar perfil <i class="bi bi-arrow-right"></i>
-                            </a>
+                            <div class="card-icon-wrap">
+                                <i class="bi bi-map" style="color: #e68a00;"></i>
+                            </div>
+                            <div class="card-content">
+                                <h4>Ubicación</h4>
+                                <p class="card-desc mt-1">Accede a las ubicaciones del<br>plantel</p>
+                                <a href="#" class="btn-action btn-orange-action">
+                                    <span>Ir a ubicación</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
-
-
-            </div>
+            </main>
         </div>
     </div>
-
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
