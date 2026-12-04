@@ -98,7 +98,7 @@ def Perfil(request):
 def Registro(request):
     if request.method == 'POST':
         rol = request.POST.get('rol', '').strip()
-        username = request.POST.get('username', '').strip()       
+        username = request.POST.get('username', '').strip()
         nombre = request.POST.get('nombre', '').strip()
         apellidos = request.POST.get('apellidos', '').strip()
         sexo = request.POST.get('sexo', '').strip()
@@ -110,8 +110,8 @@ def Registro(request):
         password1 = request.POST.get('password1', '')
         password2 = request.POST.get('password2', '')
 
-        # 1. Validaciones generales
-        if not rol or not nombre or not correo or not password1 or not password2:
+        # 1. Validaciones generales (incluye username obligatorio)
+        if not rol or not username or not nombre or not correo or not password1 or not password2:
             messages.error(request, 'Completa todos los campos obligatorios.')
             return render(request, 'Registro.html')
 
@@ -121,6 +121,15 @@ def Registro(request):
 
         if password1 != password2:
             messages.error(request, 'Las contraseñas no coinciden.')
+            return render(request, 'Registro.html')
+
+        # Evita duplicados de username en cualquiera de los 3 roles
+        if (
+            Alumno.objects.filter(username=username).exists()
+            or Profesores.objects.filter(username=username).exists()
+            or PersonalAdministrativo.objects.filter(username=username).exists()
+        ):
+            messages.error(request, 'Ese nombre de usuario (username) ya está en uso.')
             return render(request, 'Registro.html')
 
         # 2. Validaciones y guardado según el rol
@@ -140,6 +149,7 @@ def Registro(request):
             Alumno.objects.create(
                 nombre=nombre,
                 apellidos=apellidos,
+                username=username,
                 sexo=sexo,
                 correo=correo,
                 foto=foto,
@@ -167,7 +177,8 @@ def Registro(request):
 
             Profesores.objects.create(
                 nombre=nombre,
-                apellido=apellidos,
+                apellidos=apellidos,
+                username=username,
                 correo=correo,
                 foto=foto,
                 numero_empleado=numero_empleado,
@@ -194,7 +205,9 @@ def Registro(request):
 
             PersonalAdministrativo.objects.create(
                 nombre=nombre,
+                apellidos=apellidos,
                 correo=correo,
+                username=username,
                 foto=foto,
                 numero_empleado=numero_empleado,
                 area=area,
@@ -213,7 +226,6 @@ def Registro(request):
         return redirect('login')
 
     return render(request, 'Registro.html')
-
 def Reportar_Consulta(request):
     return render(request, 'Reportar_Consulta.html')
 

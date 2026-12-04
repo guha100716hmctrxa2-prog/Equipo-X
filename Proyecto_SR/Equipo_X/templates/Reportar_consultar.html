@@ -118,7 +118,7 @@
         
         <!-- MENÚ SUPERIOR (Diseño de tu Canva) -->
         <div class="d-flex justify-content-center align-items-center mb-5">
-            <a href="{% url 'dashboard' %}" class="top-nav-btn">Inicio</a>
+            <a href="{% url 'reportar_consulta' %}" class="top-nav-btn">Inicio</a>
             <a href="#" class="top-nav-btn">Usuario</a>
             <a href="#" class="top-nav-btn">Contenido</a>
             <a href="#" class="top-nav-btn">Otros</a>
@@ -182,7 +182,7 @@
                 
                 <!-- Título Historial -->
                 <div class="d-flex align-items-center mb-4">
-                    <a href="{% url 'dashboard' %}" class="text-dark bg-light rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px; text-decoration: none;">
+                    <a href="{% url 'reportes' %}" class="text-dark bg-light rounded-circle d-flex justify-content-center align-items-center me-3" style="width: 40px; height: 40px; text-decoration: none;">
                         <i class="bi bi-chevron-left fs-5"></i>
                     </a>
                     <h2 class="mb-0 fs-1">Historial de incidencias:</h2>
@@ -220,7 +220,7 @@
                             <!-- Si es admin, mostramos el botón de gestionar -->
                             {% if es_admin %}
                             <td>
-                                <a href="{% url 'cambiar_estado_reporte' reporte.id %}" class="btn btn-sm btn-warning" style="border-radius: 15px;">
+                                <a href="{% url '#'%}" class="btn btn-sm btn-warning" style="border-radius: 15px;">
                                     <i class="bi bi-pencil"></i>
                                 </a>
                             </td>
