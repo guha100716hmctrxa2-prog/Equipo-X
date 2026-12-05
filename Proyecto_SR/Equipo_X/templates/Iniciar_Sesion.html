@@ -50,15 +50,15 @@
 </head>
 <body class="d-flex flex-column">
 
-    <!-- Logo superior -->
+    <!-- Logo superior (solo texto/estático, sin enlace) -->
     <header class="container-fluid p-4">
-        <a href="{% url 'inicio' %}" class="text-decoration-none text-white d-inline-flex align-items-center">
+        <div class="text-white d-inline-flex align-items-center user-select-none">
             <img src="{% static 'imagenes/Equipo_x_imagen.png' %}" alt="School Hub" width="50" class="me-2">
             <div class="lh-1 fw-bold">
                 <div>School</div>
                 <div class="ms-4">Hub</div>
             </div>
-        </a>
+        </div>
     </header>
 
     <!-- Contenido principal -->

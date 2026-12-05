@@ -193,6 +193,7 @@ def Registro(request):
 
             PersonalAdministrativo.objects.create(
                 nombre=nombre,
+                apellidos=apellidos,
                 correo=correo,
                 username=username,
                 sexo=sexo,
