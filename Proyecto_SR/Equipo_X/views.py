@@ -125,8 +125,16 @@ def Registro(request):
 
         # 2. Validaciones y guardado según el rol
         if rol == 'alumno':
+            if not username:
+                messages.error(request, 'Debes indicar un nombre de usuario.')
+                return render(request, 'Registro.html')
+
             if not apellidos or not no_control or sexo not in ['M', 'F', 'O']:
                 messages.error(request, 'Para alumno debes indicar apellidos, sexo y número de control.')
+                return render(request, 'Registro.html')
+
+            if Alumno.objects.filter(username=username).exists():
+                messages.error(request, 'Ese nombre de usuario ya está registrado.')
                 return render(request, 'Registro.html')
 
             if Alumno.objects.filter(no_control=no_control).exists():
@@ -136,10 +144,10 @@ def Registro(request):
             if Alumno.objects.filter(correo=correo).exists():
                 messages.error(request, 'Ese correo ya está registrado como alumno.')
                 return render(request, 'Registro.html')
-
             Alumno.objects.create(
                 nombre=nombre,
                 apellidos=apellidos,
+                username=username,
                 sexo=sexo,
                 correo=correo,
                 foto=foto,
@@ -168,6 +176,8 @@ def Registro(request):
             Profesores.objects.create(
                 nombre=nombre,
                 apellido=apellidos,
+                username=username,
+                sexo=sexo,
                 correo=correo,
                 foto=foto,
                 numero_empleado=numero_empleado,
@@ -195,6 +205,8 @@ def Registro(request):
             PersonalAdministrativo.objects.create(
                 nombre=nombre,
                 correo=correo,
+                username=username,
+                sexo=sexo,  
                 foto=foto,
                 numero_empleado=numero_empleado,
                 area=area,
@@ -214,8 +226,8 @@ def Registro(request):
 
     return render(request, 'Registro.html')
 
-def Reportar_Consulta(request):
-    return render(request, 'Reportar_Consulta.html')
+def Reportar_consultar(request):
+    return render(request, 'Reportar_consultar.html')
 
 def Reportes(request):
     return render(request, 'Reportes.html')
