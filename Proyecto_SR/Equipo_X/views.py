@@ -1,8 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from .models import Alumno, PersonalAdministrativo, Profesores
+from .models import Alumno, PersonalAdministrativo, Profesores, Reporte
 
-# Create your views here.
 
 def Iniciar_Sesion(request):
     if request.method == 'POST':
@@ -13,36 +12,32 @@ def Iniciar_Sesion(request):
             messages.error(request, 'Por favor completa ambos campos.')
             return render(request, 'Iniciar_Sesion.html')
 
-        # 1. Buscar en ALUMNOS
         alumno = Alumno.objects.filter(correo=dato_usuario).first() or \
                  Alumno.objects.filter(username=dato_usuario).first()
-        
         if alumno and alumno.contrasenia == password:
-            request.session['usuario_id'] = alumno.pk  # <-- Cambiado a .pk
+            request.session['usuario_id'] = alumno.pk
             request.session['rol'] = 'alumno'
             return redirect('Panel_Principal_U')
 
-        # 2. Buscar en PROFESORES
         profesor = Profesores.objects.filter(correo=dato_usuario).first() or \
                    Profesores.objects.filter(username=dato_usuario).first()
-        
         if profesor and profesor.contrasenia == password:
-            request.session['usuario_id'] = profesor.pk  # <-- Cambiado a .pk
+            request.session['usuario_id'] = profesor.pk
             request.session['rol'] = 'profesor'
             return redirect('Panel_Principal_P')
 
-        # 3. Buscar en PERSONAL ADMINISTRATIVO
         admin = PersonalAdministrativo.objects.filter(correo=dato_usuario).first() or \
                 PersonalAdministrativo.objects.filter(username=dato_usuario).first()
-        
         if admin and admin.contrasenia == password:
-            request.session['usuario_id'] = admin.pk  # <-- Cambiado a .pk
+            request.session['usuario_id'] = admin.pk
             request.session['rol'] = 'administrativo'
             return redirect('Panel_Principal_P')
 
         messages.error(request, 'Correo/usuario o contraseña incorrectos.')
 
     return render(request, 'Iniciar_Sesion.html')
+
+
 def login_view(request):
     if request.method == 'POST':
         identificador = request.POST.get('usuario', '').strip()
@@ -52,53 +47,52 @@ def login_view(request):
             messages.error(request, 'Por favor completa ambos campos.')
             return render(request, 'login.html')
 
-        # 1. Validar si es ALUMNO (busca por correo o no_control)
         alumno = Alumno.objects.filter(correo=identificador).first() or \
                  Alumno.objects.filter(no_control=identificador).first()
-        
         if alumno and alumno.contrasenia == password:
             request.session['usuario_id'] = alumno.id
             request.session['rol'] = 'alumno'
-            return redirect('panel_alumno') # Redirige al HTML del alumno
+            return redirect('panel_alumno')
 
-        # 2. Validar si es PROFESOR (busca por correo o numero_empleado)
         profesor = Profesores.objects.filter(correo=identificador).first() or \
                    Profesores.objects.filter(numero_empleado=identificador).first()
-        
         if profesor and profesor.contrasenia == password:
             request.session['usuario_id'] = profesor.id
             request.session['rol'] = 'profesor'
-            return redirect('panel_profesor') # Redirige al HTML del profesor
+            return redirect('panel_profesor')
 
-        # 3. Validar si es PERSONAL ADMINISTRATIVO (busca por correo o numero_empleado)
         admin = PersonalAdministrativo.objects.filter(correo=identificador).first() or \
                 PersonalAdministrativo.objects.filter(numero_empleado=identificador).first()
-        
         if admin and admin.contrasenia == password:
             request.session['usuario_id'] = admin.id
             request.session['rol'] = 'administrativo'
-            return redirect('panel_admin') # Redirige al HTML administrativo
+            return redirect('panel_admin')
 
-        # Si no encontró coincidencia en ninguna tabla
         messages.error(request, 'Correo/usuario o contraseña incorrectos.')
 
     return render(request, 'login.html')
 
+
 def Inicio(request):
     return render(request, 'Inicio.html')
+
+
 def Panel_Principal_U(request):
     return render(request, 'Panel_Principal_U.html')
+
 
 def Panel_Principal_P(request):
     return render(request, 'Panel_Principal_P.html')
 
+
 def Perfil(request):
     return render(request, 'Perfil.html')
+
 
 def Registro(request):
     if request.method == 'POST':
         rol = request.POST.get('rol', '').strip()
-        username = request.POST.get('username', '').strip()       
+        username = request.POST.get('username', '').strip()
         nombre = request.POST.get('nombre', '').strip()
         apellidos = request.POST.get('apellidos', '').strip()
         sexo = request.POST.get('sexo', '').strip()
@@ -110,7 +104,6 @@ def Registro(request):
         password1 = request.POST.get('password1', '')
         password2 = request.POST.get('password2', '')
 
-        # 1. Validaciones generales
         if not rol or not nombre or not correo or not password1 or not password2:
             messages.error(request, 'Completa todos los campos obligatorios.')
             return render(request, 'Registro.html')
@@ -123,7 +116,6 @@ def Registro(request):
             messages.error(request, 'Las contraseñas no coinciden.')
             return render(request, 'Registro.html')
 
-        # 2. Validaciones y guardado según el rol
         if rol == 'alumno':
             if not username:
                 messages.error(request, 'Debes indicar un nombre de usuario.')
@@ -144,6 +136,7 @@ def Registro(request):
             if Alumno.objects.filter(correo=correo).exists():
                 messages.error(request, 'Ese correo ya está registrado como alumno.')
                 return render(request, 'Registro.html')
+
             Alumno.objects.create(
                 nombre=nombre,
                 apellidos=apellidos,
@@ -155,9 +148,7 @@ def Registro(request):
                 contrasenia=password1,
                 estadisticas='',
                 historial='',
-                reportes='',
                 sugerencias='',
-                reportes_problemas='',
             )
 
         elif rol == 'profesor':
@@ -175,7 +166,7 @@ def Registro(request):
 
             Profesores.objects.create(
                 nombre=nombre,
-                apellido=apellidos,
+                apellidos=apellidos,
                 username=username,
                 sexo=sexo,
                 correo=correo,
@@ -184,9 +175,7 @@ def Registro(request):
                 area=area,
                 contrasenia=password1,
                 historial='',
-                reportes='',
                 sugerencias='',
-                reportes_problemas='',
             )
 
         elif rol == 'administrativo':
@@ -206,15 +195,13 @@ def Registro(request):
                 nombre=nombre,
                 correo=correo,
                 username=username,
-                sexo=sexo,  
+                sexo=sexo,
                 foto=foto,
                 numero_empleado=numero_empleado,
                 area=area,
                 contrasenia=password1,
                 historial='',
-                reportes='',
                 sugerencias='',
-                reportes_problemas='',
             )
 
         else:
@@ -226,20 +213,62 @@ def Registro(request):
 
     return render(request, 'Registro.html')
 
+
 def Reportar_consultar(request):
     return render(request, 'Reportar_consultar.html')
 
+
 def Reportes(request):
-    return render(request, 'Reportes.html')
+    correo_buscado = request.GET.get('correo_buscar', '').strip()
+    reportes_encontrados = None
+
+    if correo_buscado:
+        reportes_encontrados = Reporte.objects.filter(
+            alumno__correo__icontains=correo_buscado
+        ).order_by('-fecha_creacion')
+
+    if request.method == 'POST':
+        titulo = request.POST.get('titulo', '').strip()
+        motivo = request.POST.get('motivo', '').strip()
+        correo = request.POST.get('correo', '').strip()
+        nombre_alumno = request.POST.get('nombre_alumno', '').strip()
+        quien_reporto = request.POST.get('quien_reporto', '').strip()
+
+        if not titulo or not motivo or not correo or not nombre_alumno or not quien_reporto:
+            messages.error(request, 'Completa todos los campos del reporte.')
+        else:
+            alumno_obj = Alumno.objects.filter(correo=correo).first()
+            if not alumno_obj:
+                messages.error(request, 'No existe ningún alumno registrado con ese correo.')
+            else:
+                Reporte.objects.create(
+                    alumno=alumno_obj,
+                    nombre_alumno=nombre_alumno,
+                    titulo=titulo,
+                    motivo=motivo,
+                    quien_reporto=quien_reporto,
+                )
+                messages.success(request, 'Reporte guardado correctamente.')
+                return redirect('Reportes')
+
+    contexto = {
+        'reportes': reportes_encontrados,
+        'correo_buscado': correo_buscado,
+    }
+    return render(request, 'Reportes.html', contexto)
+
 
 def Reportes_A(request):
     return render(request, 'Reportes_A.html')
 
+
 def Servicios(request):
     return render(request, 'Servicios.html')
 
+
 def Sugerencias(request):
     return render(request, 'Sugerencias.html')
+
 
 def Usuarios(request):
     return render(request, 'Usuarios.html')
